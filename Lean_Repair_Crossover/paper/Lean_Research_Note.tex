@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\title{Separating Backtracking Selection from Proof Execution\\in Self-Distilled Lean Provers}
+\author{Hao XIAO\\\small M2 Mathematics and Artificial Intelligence, Universit\'e Paris-Saclay}
+\date{28 November 2026 --- Preliminary research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Proof repair requires both selecting a checkpoint and generating a valid continuation. We separate these roles through a paired crossover of a public Qwen3-4B Lean prover and its self-distilled descendant. On 48 controlled repair units from 12 theorems, the parent and descendant pipelines verify 10 and 16 proofs, respectively. Holding the descendant executor fixed and restarting at the theorem root verifies 34 units. This advantage does not transfer to 12 textbook failures, where the corresponding counts are 5 and 4. The results motivate a distinction between available execution capability and its realization by a routing policy, rather than establishing a causal effect of distillation on strategy diversity.
+\end{abstract}
+\section{Motivation and research question}
+Feedback distillation for Lean theorem proving \cite{feedback} motivates studying whether improvements in proof success and output diversity correspond to improved selection of reasoning strategies. Lean world models \cite{world} provide a related public checkpoint lineage for preliminary investigation. Our question is narrower: when a proof attempt fails, does replacing a model improve the choice of rollback checkpoint, the execution of a continuation, or both? We study these roles separately without training a new model. The checkpoint lineage uses verified self-generated proofs with corrected Lean annotations, not the privileged-feedback token-distribution matching of \cite{feedback}.
+\section{Experimental protocol}
+\paragraph{Models and units.} Let $P$ denote the already Lean-fine-tuned parent and $D$ its direct self-distilled descendant (one epoch of full-parameter supervised training, as documented by the model card). The controlled panel consists of 12 authored elementary theorems, each with a viable and a counterexample-certified dead-end branch. Both branches share earlier checkpoints and encounter the same rejected tactic. Two continuation seeds per branch yield 48 scored units. A transfer panel consists of 12 distinct textbook exercises selected by the existing eligibility rule from 48 earlier Kimina 1.7B attempts on 24 exercises; each has one natural failure trace and one new seed.
+\paragraph{Routing and execution.} Each selector chooses among the theorem root, an intermediate checkpoint and the latest accepted state. We average the log probabilities of each candidate across all six permutations of the A/B/C labels and choose the highest-scoring state. The executor receives the selected state and immutable accepted prefix; detailed diagnostics, viability labels and reference proofs are withheld. Both stages use matched tokenizer IDs and Q8\_0 matrices with F32 vectors converted from BF16 shards. Continuations use temperature 0.4, top-$p$ 0.95, top-$k$ 40 and a 192-token cap. Identical prompts and seeds reuse the same sampled output. Each stage contributes 216 routing calls and 132 distinct continuations (696 calls total).
+\paragraph{Verification.} Strict success requires the original declaration, accepted prefix and generated suffix to pass a fresh Lean 4.19.0 core process, with allowed axioms restricted to \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}. The archived independent replay checks 51 distinct successful proof sources and 24 branch certificates.
+\section{Crossover estimands}
+For unit $u$ with failure trace $e(u)$, let $r_s(e(u))$ be selector $s$'s checkpoint and $Y_{t,u}(a)\in\{0,1\}$ the verified outcome of executor $t$'s recorded continuation at checkpoint $a$. Define
+\begin{equation}
+\widehat J_{st}=\frac{1}{n}\sum_{u=1}^n Y_{t,u}(r_s(e(u))).
+\end{equation}
+The following identity separates changes relative to the parent pipeline:
+\begin{align}
+\widehat J_{DD}-\widehat J_{PP}&=\Delta_s+\Delta_t+\Delta_{st},\\
+\Delta_s&=\widehat J_{DP}-\widehat J_{PP},\\
+\Delta_t&=\widehat J_{PD}-\widehat J_{PP},\\
+\Delta_{st}&=\widehat J_{DD}-\widehat J_{DP}-\widehat J_{PD}+\widehat J_{PP}.
+\end{align}
+These are finite-bank contrasts, not identified causal effects of a training objective. Uncertainty is summarized using 10,000 theorem-cluster bootstrap resamples, retaining both branches and seeds together.
+\section{Results}
+\begin{table}[ht]
+\centering
+\caption{Strict verification counts for the four crossover cells.}
+\begin{tabular}{llrr}\toprule
+Selector & Executor & Controlled ($n=48$)& Transfer ($n=12$)\\\midrule
+$P$&$P$&10&4\\$D$&$P$&12&4\\$P$&$D$&12&5\\$D$&$D$&16&5\\\bottomrule\end{tabular}
+\end{table}
+The controlled panel yields $\Delta_s=\Delta_t=\Delta_{st}=2/48$ (4.17 percentage points each). The descriptive 95\% cluster intervals for the selector and executor contrasts are $[0,12.5]$ and $[0,10.4]$ percentage points. Both touch zero. The six additional successes comprise two selector-only gains (H04), two executor-only gains (H02 and H06), and two requiring both replacements (H11).
+\begin{table}[ht]
+\centering
+\caption{Forced checkpoint outcomes. The final row is a hindsight union over three sampled attempts, not an equal-budget policy.}
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Controlled ($n=48$)}&\multicolumn{2}{c}{Transfer ($n=12$)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Checkpoint & $P$ & $D$ & $P$ & $D$\\\midrule
+Root &20&34&4&4\\Intermediate&28&34&3&2\\Latest&8&10&0&2\\Any tested checkpoint&37&48&5&5\\\bottomrule
+\end{tabular}
+\end{table}
+Forcing the descendant to restart gains 23 successes and loses 5 relative to its own routing (net 37.5 percentage points; cluster interval $[6.2,66.7]$). The 48 root scores reuse 24 distinct continuations across matched branches. Selectors disagree on 4 of 24 controlled traces and none of the 12 transfer traces. On certified dead ends, $P$ retreats once and $D$ four times out of 12. The transfer panel does not support a general restart advantage.
+\paragraph{Illustrative cases.} In H04 the committed false branch requires $f(b)=b$ for arbitrary $f$. The parent stays while the descendant returns to the root; the parent executor then succeeds at the root on both seeds. In H11 the false branch claims that a remainder is always zero. Both seeds require the descendant selector to return to the root and the descendant executor to establish the alternative using \texttt{Nat.mod\_lt}.
+\section{Supplementary analysis}
+A selector replacement can change an outcome only when the selectors disagree and the executor bank contains both a passing and a failing candidate. In the parent bank these necessary conditions jointly hold for 7 of 48 controlled units. Thus the absolute selector contrast is bounded by $7/48$.
+
+For replaying a fixed contrast, let $w_j$ be the signed multiplicity of distinct continuation $j$. If unobserved binary labels are unconstrained, the exact width of the possible contrast numerator is $\sum_{j\,\mathrm{unobserved}}|w_j|$. Querying the largest absolute coefficients first minimizes residual width for a fixed number of equally priced queries, since each query removes exactly $|w_j|$. This elementary result concerns replay cost, not online proof-search performance. The full bank contains 264 continuations; 132 suffice to reconstruct the four cell counts after routing, or 88 when certified dead ends are assigned zero.
+
+A supplementary line-boundary replay recovers five strict misses for $P$ and two for $D$ where a verified proof appeared before the final output. This is retrospective and does not account for the cost of streaming verification.
+\section{Limitations and proposed research}
+The study uses one checkpoint lineage, one quantization, elementary statements and a small non-random theorem collection. Shared continuations and repeated seeds preclude treating all units as independent. Public exercises may overlap training data. The routing interface and label-scoring protocol may themselves constrain performance. The results do not establish strategy collapse, causal training effects or superiority over existing proof-search methods.
+
+A next experiment would hold the continuation bank fixed while comparing categorical routing with independent checkpoint scoring, then collect a larger independent set of natural failures. To directly investigate strategy preservation under feedback distillation, construct problems with two verified proof routes and train matched students with feedback favoring route A, route B or balanced feedback. Measure free route choice, success when explicitly assigned the alternative route, and recovery when the preferred route is blocked. These are proposed experiments, not completed results.
+\paragraph{Research status and reproducibility.} This AI-assisted preliminary note reorganizes the existing Lean Repair Crossover experimental reports and archived replay results. No additional training or inference was performed for this revision. The accompanying experiment archive contains raw outputs, scoring scripts and Lean witnesses; exact checkpoint identifiers and hashes are documented there. This note is unpublished.
+\begin{thebibliography}{9}
+\bibitem{feedback} Narozniak et al. \emph{Distilling LLM Feedback for Lean Theorem Proving}. 2026. \url{https://arxiv.org/abs/2605.30861}.
+\bibitem{world} Milikic et al. \emph{Formal Theorem Proving with Lean World Models}. 2026. \url{https://etiennebamas.github.io/Articles/WorldModels.pdf}.
+\end{thebibliography}
+\end{document}
