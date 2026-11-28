@@ -1,0 +1,46 @@
+name: Build bilingual research notes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Lean_Repair_Crossover/paper/Lean_Research_Note*.tex'
+      - '.github/workflows/build-research-notes.yml'
+permissions:
+  contents: write
+concurrency:
+  group: build-research-notes
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-xetex texlive-lang-chinese
+      - name: Compile both notes
+        working-directory: Lean_Repair_Crossover/paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error Lean_Research_Note.tex
+          pdflatex -interaction=nonstopmode -halt-on-error Lean_Research_Note.tex
+          xelatex -interaction=nonstopmode -halt-on-error Lean_Research_Note_ZH.tex
+          xelatex -interaction=nonstopmode -halt-on-error Lean_Research_Note_ZH.tex
+      - name: Publish PDFs and switch report links
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for path in [Path('README.md'), Path('Lean_Repair_Crossover/README.md')]:
+              s = path.read_text()
+              s = s.replace('paper/Lean_Repair_Crossover_Note.pdf', 'paper/Lean_Research_Note.pdf')
+              s = s.replace('paper/Lean_Repair_Crossover_ZH.pdf', 'paper/Lean_Research_Note_ZH.pdf')
+              path.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Lean_Repair_Crossover/paper/Lean_Research_Note.pdf Lean_Repair_Crossover/paper/Lean_Research_Note_ZH.pdf README.md Lean_Repair_Crossover/README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish revised bilingual LaTeX research notes"
+            git push
+          fi
