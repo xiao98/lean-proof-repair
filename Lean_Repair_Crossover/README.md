@@ -2,7 +2,7 @@
 
 This package contains a matched comparison of two public frozen Qwen3 4B theorem provers. P is the parent of D, which received one additional supervised self-distillation stage. A selector chooses among the theorem root, an intermediate saved state and the latest accepted state. An executor tries one continuation from that state. The four crossed outcomes use real sampled continuations and actual Lean verification.
 
-[Chinese report](paper/Lean_Repair_Crossover_ZH.pdf) · [English working note](paper/Lean_Repair_Crossover_Note.pdf) · [Frozen protocol](PROTOCOL.md) · [Model lineage and sources](MODEL_SOURCES.md)
+[Chinese report](paper/Lean_Research_Note_ZH.pdf) · [English working note](paper/Lean_Research_Note.pdf) · [Frozen protocol](PROTOCOL.md) · [Model lineage and sources](MODEL_SOURCES.md)
 
 <!-- recorded-results -->
 ## Recorded single-attempt outcomes

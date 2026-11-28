@@ -4,7 +4,7 @@ This repository contains two experiments on how a language model recovers from a
 
 | Study | English report | 中文报告 | Code, data and instructions |
 |---|---|---|---|
-| Matched Qwen3 4B crossover | [Working note](Lean_Repair_Crossover/paper/Lean_Repair_Crossover_Note.pdf) | [实验报告](Lean_Repair_Crossover/paper/Lean_Repair_Crossover_ZH.pdf) | [Crossover README](Lean_Repair_Crossover/README.md) |
+| Matched Qwen3 4B crossover | [Working note](Lean_Repair_Crossover/paper/Lean_Research_Note.pdf) | [实验报告](Lean_Repair_Crossover/paper/Lean_Research_Note_ZH.pdf) | [Crossover README](Lean_Repair_Crossover/README.md) |
 | Kimina 1.7B pilot | [Working note](Lean_Feedback_Pilot/paper/Lean_Feedback_Working_Note.pdf) | [实验报告](Lean_Feedback_Pilot/paper/Lean_Feedback_Pilot_Report_ZH.pdf) | [Pilot README](Lean_Feedback_Pilot/README.md) |
 
 ## Main result
