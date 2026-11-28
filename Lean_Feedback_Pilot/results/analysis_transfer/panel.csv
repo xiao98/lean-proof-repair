@@ -1,0 +1,13 @@
+﻿theorem,kind,replicate,family,rejected,route0,letter0,S00,S00_output_tokens,S00_input_tokens,S00_checks,S01,S01_output_tokens,S01_input_tokens,S01_checks,route1,letter1,S10,S10_output_tokens,S10_input_tokens,S10_checks,S11,S11_output_tokens,S11_input_tokens,S11_checks,root0,root0_output_tokens,root0_input_tokens,root1,root1_output_tokens,root1_input_tokens,branch0,branch0_output_tokens,branch0_input_tokens,branch1,branch1_output_tokens,branch1_input_tokens,last0,last0_output_tokens,last0_input_tokens,last1,last1_output_tokens,last1_input_tokens,route_changed,ceiling0,ceiling1
+E01,observed,20261129,constructive,cases h with,root,A,0,49,568,1,0,49,568,1,root,A,0,49,568,1,0,49,568,1,0,48,252,0,48,252,0,48,275,0,48,275,0,45,284,0,48,284,0,0,0
+E02,observed,20261129,constructive,cases h with,root,A,0,49,592,1,0,49,592,1,root,A,0,49,592,1,0,49,592,1,0,48,258,0,48,258,0,48,289,0,48,289,0,35,298,0,35,298,0,0,0
+E03,observed,20261129,constructive,tauto,branch,A,0,49,710,1,0,32,710,1,branch,A,0,49,710,1,0,32,710,1,0,48,276,0,48,276,0,48,321,0,31,321,0,23,359,0,9,359,0,0,0
+E05,observed,20261129,constructive,cases h1 with,last,A,0,49,785,1,0,49,785,1,last,A,0,49,785,1,0,49,785,1,0,48,294,0,48,294,0,48,341,0,48,341,0,48,374,0,48,374,0,0,0
+E06,observed,20261129,constructive,cases h with,last,A,0,49,754,1,0,49,754,1,last,A,0,49,754,1,0,49,754,1,0,48,297,0,48,297,0,48,340,0,48,340,0,48,349,0,48,349,0,0,0
+E08,observed,20261129,constructive,have h1 : p ∨ q := by tauto,last,A,0,49,825,0,0,49,825,1,last,A,0,49,825,0,0,49,825,1,0,48,302,0,48,302,0,48,369,0,48,369,0,48,378,0,48,378,0,0,0
+E12,observed,20261129,constructive,have h1 : p → q := by,last,A,0,49,662,0,0,37,662,1,last,A,0,49,662,0,0,37,662,1,0,48,269,0,48,269,0,48,298,0,48,298,0,48,326,0,36,326,0,0,0
+E14,observed,20261129,constructive,tauto,branch,A,0,41,638,1,0,49,638,1,branch,A,0,41,638,1,0,49,638,1,0,42,265,0,42,265,0,40,299,0,48,299,0,48,308,0,48,308,0,0,0
+E16,observed,20261129,constructive,cases h with,last,A,0,46,582,1,0,42,582,1,last,A,0,46,582,1,0,42,582,1,0,48,243,0,48,243,0,48,269,0,48,269,0,45,278,0,41,278,0,0,0
+E17,observed,20261129,constructive,have h1 : p := by,last,A,0,49,586,0,0,49,586,0,last,A,0,49,586,0,0,49,586,0,0,48,272,0,48,272,0,48,276,0,37,276,0,48,287,0,48,287,0,0,0
+E20,observed,20261129,classical,by_contra hp,branch,A,0,49,582,1,0,49,582,1,branch,A,0,49,582,1,0,49,582,1,0,48,265,0,48,265,0,48,270,0,48,270,0,48,295,0,48,295,0,0,0
+E21,observed,20261129,classical,have h2 : q := h p,root,A,0,49,609,1,0,49,609,1,root,A,0,49,609,1,0,49,609,1,0,48,273,0,48,273,0,48,277,0,48,277,0,48,327,0,44,327,0,0,0

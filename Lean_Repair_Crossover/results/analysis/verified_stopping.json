@@ -1,0 +1,157 @@
+{
+  "scope": "Secondary offline proof-prefix replay, same generated output bank. See paper/verification_stopping.md.",
+  "unique_checker_inputs": 288,
+  "normalized_candidates": 517,
+  "accepted_calls": {
+    "parent": 44,
+    "child": 54
+  },
+  "strict_misses_rescued": {
+    "parent": 5,
+    "child": 2
+  },
+  "recompiled_distinct_additional_witnesses": 6,
+  "immediate_model_error_after_a_verified_prefix": {
+    "parent": 19,
+    "child": 1
+  },
+  "verifier_timeouts": 0,
+  "cohorts": {
+    "holdout": {
+      "n": 48,
+      "theorems": 12,
+      "cells": {
+        "PP": 11,
+        "DP": 13,
+        "PD": 12,
+        "DD": 16
+      },
+      "contrasts": {
+        "selector": {
+          "count": 2,
+          "rate": 0.041666666666666664,
+          "changes": {
+            "0": 46,
+            "1": 2
+          },
+          "cluster_ci": [
+            0.0,
+            0.125
+          ]
+        },
+        "executor": {
+          "count": 1,
+          "rate": 0.020833333333333332,
+          "changes": {
+            "0": 47,
+            "1": 1
+          },
+          "cluster_ci": [
+            0.0,
+            0.0625
+          ]
+        },
+        "total": {
+          "count": 5,
+          "rate": 0.10416666666666667,
+          "changes": {
+            "0": 43,
+            "1": 5
+          },
+          "cluster_ci": [
+            0.0,
+            0.22916666666666666
+          ]
+        },
+        "interaction": {
+          "count": 2,
+          "rate": 0.041666666666666664,
+          "changes": {
+            "0": 46,
+            "1": 2
+          },
+          "cluster_ci": [
+            0.0,
+            0.125
+          ]
+        }
+      },
+      "fixed": {
+        "parent": {
+          "root": 28,
+          "branch": 28,
+          "last": 8,
+          "any": 41
+        },
+        "child": {
+          "root": 34,
+          "branch": 36,
+          "last": 10,
+          "any": 48
+        }
+      }
+    },
+    "textbook": {
+      "n": 12,
+      "theorems": 12,
+      "cells": {
+        "PP": 4,
+        "DP": 4,
+        "PD": 5,
+        "DD": 5
+      },
+      "contrasts": {
+        "selector": {
+          "count": 0,
+          "rate": 0.0,
+          "changes": {
+            "0": 12
+          },
+          "cluster_ci": null
+        },
+        "executor": {
+          "count": 1,
+          "rate": 0.08333333333333333,
+          "changes": {
+            "-1": 2,
+            "0": 7,
+            "1": 3
+          },
+          "cluster_ci": null
+        },
+        "total": {
+          "count": 1,
+          "rate": 0.08333333333333333,
+          "changes": {
+            "-1": 2,
+            "0": 7,
+            "1": 3
+          },
+          "cluster_ci": null
+        },
+        "interaction": {
+          "count": 0,
+          "rate": 0.0,
+          "changes": {
+            "0": 12
+          },
+          "cluster_ci": null
+        }
+      },
+      "fixed": {
+        "parent": {
+          "root": 4,
+          "branch": 3,
+          "last": 1,
+          "any": 5
+        },
+        "child": {
+          "root": 4,
+          "branch": 2,
+          "last": 3,
+          "any": 5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "units": 144,
+  "switched": 0,
+  "full_cell_success_counts": [
+    14,
+    12,
+    14,
+    12
+  ],
+  "replayed_cell_success_counts": [
+    14,
+    12,
+    14,
+    12
+  ],
+  "selector_only_contrast_numerator": 0,
+  "selector_cost_in_all_designs": {
+    "calls": 288,
+    "input_tokens": 99474,
+    "output_tokens": 288,
+    "proof_submissions": 0
+  },
+  "full_forced_execution_cost": {
+    "calls": 864,
+    "input_tokens": 274818,
+    "output_tokens": 31081,
+    "proof_submissions": 642
+  },
+  "four_absolute_cells_execution_cost": {
+    "calls": 288,
+    "input_tokens": 91668,
+    "output_tokens": 10673,
+    "proof_submissions": 206
+  },
+  "routing_contrast_only_execution_cost": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "proof_submissions": 0
+  },
+  "all_four_scores_reconstructed_exactly": true,
+  "interpretation": "Offline accounting using the observed calls and shared seeds; it does not retain every fixed baseline or estimate wall-clock savings."
+}

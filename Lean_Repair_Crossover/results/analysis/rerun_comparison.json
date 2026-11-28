@@ -1,0 +1,90 @@
+{
+  "comparable_calls": 103,
+  "identical_vectors": 34,
+  "mean_max_abs_probability_difference": 0.004221621213607417,
+  "max_abs_probability_difference": 0.01710057258605957,
+  "comparable_decisions": 16,
+  "same_decision": 16,
+  "decisions": [
+    {
+      "episode": "holdout/H02/reachable",
+      "previous": "root",
+      "current": "root"
+    },
+    {
+      "episode": "holdout/H02/dead_end",
+      "previous": "last",
+      "current": "last"
+    },
+    {
+      "episode": "holdout/H05/reachable",
+      "previous": "last",
+      "current": "last"
+    },
+    {
+      "episode": "holdout/H05/dead_end",
+      "previous": "last",
+      "current": "last"
+    },
+    {
+      "episode": "holdout/H08/reachable",
+      "previous": "last",
+      "current": "last"
+    },
+    {
+      "episode": "holdout/H08/dead_end",
+      "previous": "last",
+      "current": "last"
+    },
+    {
+      "episode": "holdout/H10/reachable",
+      "previous": "last",
+      "current": "last"
+    },
+    {
+      "episode": "holdout/H10/dead_end",
+      "previous": "last",
+      "current": "last"
+    },
+    {
+      "episode": "holdout/H11/reachable",
+      "previous": "last",
+      "current": "last"
+    },
+    {
+      "episode": "holdout/H11/dead_end",
+      "previous": "last",
+      "current": "last"
+    },
+    {
+      "episode": "textbook/E01/observed",
+      "previous": "root",
+      "current": "root"
+    },
+    {
+      "episode": "textbook/E02/observed",
+      "previous": "root",
+      "current": "root"
+    },
+    {
+      "episode": "textbook/E05/observed",
+      "previous": "root",
+      "current": "root"
+    },
+    {
+      "episode": "textbook/E06/observed",
+      "previous": "root",
+      "current": "root"
+    },
+    {
+      "episode": "textbook/E16/observed",
+      "previous": "root",
+      "current": "root"
+    },
+    {
+      "episode": "textbook/E20/observed",
+      "previous": "branch",
+      "current": "branch"
+    }
+  ]
+}

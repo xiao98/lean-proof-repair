@@ -1,0 +1,494 @@
+{
+  "theorems": 12,
+  "episodes": 12,
+  "seeds": [
+    20261129
+  ],
+  "panel_rows": 12,
+  "backend_calls": 96,
+  "output_tokens_total": 3313,
+  "selector_calls": 24,
+  "executor_calls": 72,
+  "executor_accepted": 0,
+  "executor_status": {
+    "empty": 6,
+    "lean_error": 66
+  },
+  "metrics": {
+    "S00": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "S01": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "S10": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "S11": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "root0": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "root1": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "branch0": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "branch1": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "last0": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "last1": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "ceiling0": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    },
+    "ceiling1": {
+      "solved": 0,
+      "n": 12,
+      "rate": 0
+    }
+  },
+  "costs": {
+    "S00": {
+      "input_tokens": 657.75,
+      "output_tokens": 48.083333333333336
+    },
+    "S01": {
+      "input_tokens": 657.75,
+      "output_tokens": 46
+    },
+    "S10": {
+      "input_tokens": 657.75,
+      "output_tokens": 48.083333333333336
+    },
+    "S11": {
+      "input_tokens": 657.75,
+      "output_tokens": 46
+    },
+    "root0": {
+      "input_tokens": 272.1666666666667,
+      "output_tokens": 47.5
+    },
+    "root1": {
+      "input_tokens": 272.1666666666667,
+      "output_tokens": 47.5
+    },
+    "branch0": {
+      "input_tokens": 302,
+      "output_tokens": 47.333333333333336
+    },
+    "branch1": {
+      "input_tokens": 302,
+      "output_tokens": 45.666666666666664
+    },
+    "last0": {
+      "input_tokens": 321.9166666666667,
+      "output_tokens": 44.333333333333336
+    },
+    "last1": {
+      "input_tokens": 321.9166666666667,
+      "output_tokens": 41.75
+    }
+  },
+  "effects": {
+    "S10_minus_S00": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 12,
+      "theorems": 12,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    },
+    "S01_minus_S00": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 12,
+      "theorems": 12,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    },
+    "S11_minus_S00": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 12,
+      "theorems": 12,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    },
+    "S11_minus_S01": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 12,
+      "theorems": 12,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    },
+    "S11_minus_S10": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 12,
+      "theorems": 12,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    },
+    "S11_minus_branch0": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 12,
+      "theorems": 12,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    },
+    "interaction": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 12,
+      "theorems": 12,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    }
+  },
+  "groups": {
+    "kind": {
+      "observed": {
+        "S00": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "S01": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "S10": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "S11": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "root0": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "root1": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "branch0": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "branch1": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "last0": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "last1": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        }
+      }
+    },
+    "replicate": {
+      "20261129": {
+        "S00": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "S01": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "S10": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "S11": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "root0": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "root1": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "branch0": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "branch1": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "last0": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        },
+        "last1": {
+          "solved": 0,
+          "n": 12,
+          "rate": 0
+        }
+      }
+    },
+    "family": {
+      "classical": {
+        "S00": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        },
+        "S01": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        },
+        "S10": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        },
+        "S11": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        },
+        "root0": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        },
+        "root1": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        },
+        "branch0": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        },
+        "branch1": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        },
+        "last0": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        },
+        "last1": {
+          "solved": 0,
+          "n": 2,
+          "rate": 0
+        }
+      },
+      "constructive": {
+        "S00": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        },
+        "S01": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        },
+        "S10": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        },
+        "S11": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        },
+        "root0": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        },
+        "root1": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        },
+        "branch0": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        },
+        "branch1": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        },
+        "last0": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        },
+        "last1": {
+          "solved": 0,
+          "n": 10,
+          "rate": 0
+        }
+      }
+    }
+  },
+  "changes": 0,
+  "letter_counts": {
+    "0": {
+      "A": 12
+    },
+    "1": {
+      "A": 12
+    }
+  },
+  "action_counts": {
+    "0": {
+      "root": 3,
+      "branch": 3,
+      "last": 6
+    },
+    "1": {
+      "root": 3,
+      "branch": 3,
+      "last": 6
+    }
+  },
+  "decisions_by_kind": {
+    "observed": {
+      "changes": 0,
+      "choices": {
+        "0": {
+          "root": 3,
+          "branch": 3,
+          "last": 6
+        },
+        "1": {
+          "root": 3,
+          "branch": 3,
+          "last": 6
+        }
+      }
+    }
+  },
+  "matched_prompt_pairs": 48,
+  "unequal_input_token_pairs": 0,
+  "duplicate_check": {
+    "repeat_prompt_seed_groups": 0,
+    "groups_with_different_raw_text": 0,
+    "execution_groups_with_different_acceptance": 0
+  },
+  "episodes_with_greedy_action_varying_across_seeds": {
+    "0": 0,
+    "1": 0
+  },
+  "presentation": {}
+}

@@ -1,0 +1,21 @@
+{
+  "role": "child",
+  "repository": "VladShash/qwen3-4b-feedback-with-repair-distilled",
+  "revision": "a5767ddda995723e5b9d34226977018827af2efd",
+  "architecture": "qwen3",
+  "weight_treatment": "Q8_0 matrices, F32 vectors",
+  "tensor_count": 399,
+  "matrix_checks": 254,
+  "max_checked_block_relative_error": 0.006108710076659918,
+  "gguf_sha256": "2219a471837d28d0bb2c3f8b269e446f1a4b7d52046b8367b8e4b226ebed5f03",
+  "source_digests": {
+    "model-00001-of-00002.safetensors": "68d57796fbc423178df0e9713803a801f273a8de4575286c818254a59a75721f",
+    "model.embed_tokens.weight": "d8c3391a9d7dcd1fc1aedcbea3629e15f876cfcd32a54e22613b9e165dd54579",
+    "model-00002-of-00002.safetensors": "0ef6097e79fdb29b1369564d9c70ee7bc4a2a5ac60ee2dcab56af410277014a2",
+    "lm_head.weight": "d8c3391a9d7dcd1fc1aedcbea3629e15f876cfcd32a54e22613b9e165dd54579"
+  },
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "config_sha256": "56730518c2887942edf38e400d905d96f667450b59b982a8ca3fccaac1d59430",
+  "converter_sha256": "ee117a480a026234a2d96076c7e0f4ebbbf4a27545f21e8ed4338b9814b6e485",
+  "native_quantizer_sha256": "58da71bb68b33d92351cd5a6e1a12c6973e664e6a206f5bb313d378ed1b68d6d"
+}

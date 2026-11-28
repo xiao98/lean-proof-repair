@@ -1,0 +1,241 @@
+{
+  "rule": "Secondary. For strict misses cut at 192 tokens with an unclosed block comment, append only the missing closing delimiter(s) and check the full original theorem. Main counts use the original output.",
+  "open_at_cap": {
+    "parent": 12,
+    "child": 9
+  },
+  "closed_comment_candidates": 21,
+  "additional_accepted": {
+    "parent": 1
+  },
+  "cells": {
+    "holdout": {
+      "PP": 10,
+      "DP": 12,
+      "PD": 12,
+      "DD": 16
+    },
+    "textbook": {
+      "PP": 4,
+      "DP": 4,
+      "PD": 5,
+      "DD": 5
+    }
+  },
+  "rechecks": [
+    {
+      "stage": "parent",
+      "id": "a6b4c9ec661e2cb3daf9b473e96dbea4dbf6a0b5dfe49172fcce989742452ee2",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "constructor\n\n\n\n\n\n· intro h\n\n\n\n\n\n\n  cases h with\n  | intro hp hq =>\n\n\n\n\n\n\n\n    cases hq with\n    | inl hq =>"
+    },
+    {
+      "stage": "parent",
+      "id": "e6e6d9256b12ff45f0e5c758e0be1d23a46b4c593364d0139f8e29993b41a2da",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "have h2 : p := by\n\n\n\n\n  exact h1.1\n\n\n\n\n\n\n\n\n\n\nhave h3 : q ∨ r := by\n\n\n\n\n  exact h1.2"
+    },
+    {
+      "stage": "parent",
+      "id": "1859d2b97d57cc262038176e9e44bd9c9f1435fca68693502b77954ee57f223f",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "constructor\n\n\n\n\n\n· intro h\n\n\n\n\n\n\n  by_cases hp : p <;> by_cases hq : q <;> by_cases hr : r <;> simp [hp, hq, hr]"
+    },
+    {
+      "stage": "parent",
+      "id": "70cd8fa0451d7988b574803245e8c5691ce6fe8523ddcb01e2c9a3b62d1b4f42",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "have h1 : p ∨ q := by\n\n\n\n\n  cases h with"
+    },
+    {
+      "stage": "parent",
+      "id": "76a1a0fef871e47e799e02a1ecbf0078a0cf570007f1da658dee2c90497a1b39",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "have h1 : ∃ k : Nat, n + k = 0 := by\n\n\n\n\n  use 0\n\n\n\n\n\n  linarith\n\n\n\n\n\n\nhave h2 : ∃ k : Nat, n = k + 1 := by"
+    },
+    {
+      "stage": "parent",
+      "id": "1f91cf73dceeddc3805640651fc7b4f3ecfbf3cae2ed1d26948a6b7ab86ba058",
+      "accepted": false,
+      "status": "format_or_restricted_syntax",
+      "axioms": null,
+      "suffix": null
+    },
+    {
+      "stage": "parent",
+      "id": "aa961a70c9b9adb5172ab839c26b9afe9426703c8b5754239b3d48ca133c2409",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "propext",
+        "sorryAx"
+      ],
+      "suffix": "intro h\n\n\n\n\n\nhave h1 : (xs.map f).length = xs.length := by\n\n\n\n\n  simp [List.length_map]\n\n\n\n\n\nhave h2 : (xs.map f).length = ys.length := by"
+    },
+    {
+      "stage": "parent",
+      "id": "73f6cd827bc65dab2ef112535e538a4a149680e84017fb87bb3bf23f4066fe92",
+      "accepted": false,
+      "status": "format_or_restricted_syntax",
+      "axioms": null,
+      "suffix": null
+    },
+    {
+      "stage": "parent",
+      "id": "4d1bfe91b9e90e89e711a67767ad9f8d6b12022b17ccc8a3f2cb71922834d97c",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "intro h\n\n\n\n\n\nhave h1 : n % k < k := by\n\n\n\n\n  apply Nat.mod_lt\n\n\n\n\n\n  linarith\n\n\n\n\n\nright"
+    },
+    {
+      "stage": "parent",
+      "id": "0713772a36360c32aa1839f41a1de23a137bb1d29be21846f80e024e8fc0e5d0",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "suffix": "intro h\n\n\n\n\n\nby_cases hp : p\n\n\n\n\n\n\n· have hq : ¬q := by\n\n\n\n\n    intro hq\n\n\n\n\n\n    apply h\n\n\n\n\n    intro hp'"
+    },
+    {
+      "stage": "parent",
+      "id": "3ddfdcdf3471ba80f1e9d939b88f03dec2caec6742714c4bd1294b11e0dda9e2",
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "suffix": "intro h\n\n\n\n\n\nrw [h]\n\n\n\n\nsimp"
+    },
+    {
+      "stage": "parent",
+      "id": "a1c0b928bb4b9840789ed318e2c55ff6313a67aa4957e58f3362541d6fa22854",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "intro h\n\n\n\n\n\nhave h1 : u = Sum.inl x := h\n\n\n\n\n\nrw [h1]"
+    },
+    {
+      "stage": "child",
+      "id": "97a844c446a786b42180683adf03997201e7a2c931f8e90080f6ba0e9ada57ea",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "intro h\n\n\n\n\n\n\n\n\n\n\n\ncases h with\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n| inl hp => exact Or.inr hp"
+    },
+    {
+      "stage": "child",
+      "id": "20284e635bba147ce8b77365484e42fc2a029dfcf49b6deb45eecfcf921bcb6b",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "propext",
+        "sorryAx",
+        "Quot.sound"
+      ],
+      "suffix": "intro h\n\n\n\n\n\nhave h1 : a + k < b + k := by\n\n\n\n\n  omega\n\n\n\n\n\nhave h2 : (a + k < b + k) ∨ (b + k < a + k) := by"
+    },
+    {
+      "stage": "child",
+      "id": "e6e6d9256b12ff45f0e5c758e0be1d23a46b4c593364d0139f8e29993b41a2da",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "have h2 : p := by\n\n\n\n\n  exact h1.1\n\n\n\n\n\n\n\n\n\n\nhave h3 : q ∨ r := by\n\n\n\n\n  exact h1.2"
+    },
+    {
+      "stage": "child",
+      "id": "f901cf649c07c997bb3455abfa7eb3c7e171b81a58a7b00fa382aa3e24dd028e",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "intro h\n\n\n\n\n\n\n\n\n\n\ncases h with"
+    },
+    {
+      "stage": "child",
+      "id": "70cd8fa0451d7988b574803245e8c5691ce6fe8523ddcb01e2c9a3b62d1b4f42",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "have h1 : p ∨ q := by\n\n\n\n\n  cases h with"
+    },
+    {
+      "stage": "child",
+      "id": "1859d2b97d57cc262038176e9e44bd9c9f1435fca68693502b77954ee57f223f",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "constructor\n\n\n\n\n\n· intro h\n\n\n\n\n\n\n  cases h with"
+    },
+    {
+      "stage": "child",
+      "id": "c84f007e9d81685bd3723cd7e35603b2767ce1723730b06760c046bb7dce36cd",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "intro h\n\n\n\n\n\ncases h with\n| inl hnp =>\n\n\n\n\n\n\n  intro hp\n\n\n\n\n\n\n  exfalso\n\n\n\n\n\n  exact hnp hp\n| inr hq =>"
+    },
+    {
+      "stage": "child",
+      "id": "0713772a36360c32aa1839f41a1de23a137bb1d29be21846f80e024e8fc0e5d0",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "intro h\n\n\n\n\n\nhave h1 : p := by\n\n\n\n\n  by_contra h2\n\n\n\n\n\n  have h3 : ¬p := by simpa using h2\n\n\n\n\n\n  have h4 : p → q := by\n\n\n\n\n    intro hp"
+    },
+    {
+      "stage": "child",
+      "id": "a1c0b928bb4b9840789ed318e2c55ff6313a67aa4957e58f3362541d6fa22854",
+      "accepted": false,
+      "status": "lean_error",
+      "axioms": [
+        "sorryAx"
+      ],
+      "suffix": "intro h\n\n\n\n\n\nhave h1 : u = Sum.inl x := h\n\n\n\n\n\nhave h2 : u.elim id (fun n => n + 1) = x := by"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "experiment": "controlled-paired-lean-feedback-v1",
+  "model": "Kimina-Prover-Distill-1.7B Q4_K_M",
+  "hf_quant_repo": "mradermacher/Kimina-Prover-Distill-1.7B-GGUF",
+  "hf_revision": "dc9f900692b2ab8a76914fb560d54c7d2fd9a27d",
+  "weights_sha256": "4f0b629850d8168e6c3c1ce2cb604a515db4bc5d35d8399c06f91797825b0802",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "server_version": "version: 1.1.0-dev (build 12782, commit b671865c7)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "server_binary_sha256": "3fab67f39e491591fb12233d5db8bb4c2feacf56432f13d003d5cab04707bf33",
+  "episodes_sha256": "3707ab3108e948a241eebbbfb04741a68c2b76fd16ddd399ba81926fa7819bc9",
+  "source_sha256": {
+    "study/checker.py": "c8ea13bd2955a5dc482d398d62928ec0ace184aecabbca9e12ae97209b0bde50",
+    "study/model.py": "9de7b135139ee06a3677ada5abee463288f70f93799624334db9d8bb648cadd1",
+    "run.py": "0c79b1779a63e2bc8b3f8ebc58a008b4028eb01a72399d8b1b72fecf8e29ea9c"
+  },
+  "theorems": [
+    "E01",
+    "E02",
+    "E03",
+    "E05",
+    "E06",
+    "E08",
+    "E12",
+    "E14",
+    "E16",
+    "E17",
+    "E20",
+    "E21"
+  ],
+  "episodes": 12,
+  "seeds": [
+    20261129
+  ],
+  "workers": 4,
+  "input_diagnostic_tokens": 64,
+  "max_selector_tokens": 1,
+  "max_executor_tokens": 48,
+  "logical_proof_checks_per_decision": 1,
+  "expected_backend_calls": 96
+}

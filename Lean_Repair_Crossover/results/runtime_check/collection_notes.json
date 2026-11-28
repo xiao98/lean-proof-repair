@@ -1,0 +1,27 @@
+{
+  "unchanged_fields": [
+    "role",
+    "weights",
+    "tokenizer",
+    "backend",
+    "lean",
+    "protocol",
+    "design",
+    "verifier",
+    "checker",
+    "data",
+    "jobs",
+    "job_ids",
+    "workers"
+  ],
+  "changed_fields": [
+    "runner",
+    "backend_code"
+  ],
+  "resolved_changes": {
+    "runner": "Sequential collection in six balanced theorem blocks. All preexisting prompts, seeds and jobs are retained.",
+    "backend_code": "128 MiB limit on the inactive prompt cache, common to both stages."
+  },
+  "prior_records_retained": 103,
+  "prior_records_included_in_primary": 0
+}

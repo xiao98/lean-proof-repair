@@ -1,0 +1,132 @@
+{
+  "scope": "Only prefixes followed immediately by generated error markers. Same import Lean and axiom checks. This does not reproduce the Mathlib environment. Main counts use 4.19.0 core.",
+  "binary_version": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)",
+  "source_asset": "https://github.com/leanprover/lean4/releases/download/v4.15.0/lean-4.15.0-linux.tar.zst",
+  "asset_sha256": "af71a2569a9f68337de2434829b3008cd8e32c436e9cb6bd8c84a2c2ba3585c9",
+  "distinct_prefixes": 16,
+  "accepted_prefixes": 16,
+  "sampled_outputs": 20,
+  "outputs_with_accepted_prefixes": 20,
+  "verdicts": {
+    "1173737b92a29ebb14f49f8704200e0a11f4a95ee309b101b5e18ed5a1ba9769": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "24d732714ae042ab4819734c14cf08491c4a1fba13e0092d733784a2207265fa": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "2b8ee4d35e2159edb21d419973e469cae724e302294670009695470ee2399342": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": []
+    },
+    "588e8a616cbea151d23d367e5e7f44ccd3dfeb7dbb5f8782c8168b42cee2d142": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "669999c5d1f9886d1b04857aee6db34f88279df2855673c5e8f939739fb85a78": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": []
+    },
+    "85affbf5537a4a1ee1602e3d2aee7edb9e914fca64cfaef7a97303a6cd6e9da7": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "875c234dc6c70d02fe8d9fddb362e6cd0c09c486374ef44b61ce81c79f882581": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "a19b016c3dec3e21368c48133f84ea5f8f17a7026cd96aec8fac6b37f9889887": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "af4682c7128296044682dfaa4d415b62bd2199e384e4130266e5d26494a65e76": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "b2c5e352074a3d06e94abd8443bcd97bd85b342da154e534c1ef26c46455394b": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "c702fa533a23db9418ebc12c9d5154e5e3e0719292f0a2a4edfd7fc3a263d765": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "d30218dc88dd67130263df8523dc0618359e71658e407f6e4e9006c45820e7a8": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "d6a3fd922213488be51dc35fee6231d03d380b884484d4603eaa07e22c2063bc": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "d7505943b9ba572775418cf959db8641306ad88a6713c8f49348376a1024af57": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "e1cb8f3b862218571ecfe76d00076bd1a570f8f169b92e530ceab0ae67a67147": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "fb71b48d2d482e3b3bf67a2228ab1da7ff5b699144dfa3a65ad58c64adeae19a": {
+      "accepted": true,
+      "status": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

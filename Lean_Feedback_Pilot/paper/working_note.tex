@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\title{Does Compiler Feedback Help Select a Checkpoint or Complete a Proof?\\[3pt]\large A paired Lean 4 repair pilot}
+\author{Working research note}\date{27 November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+After a failed proof attempt, a diagnostic can inform both the choice of a checkpoint and the generation of a new proof suffix. We intervene on its visibility to each role independently. A frozen quantized Kimina-Prover-Distill-1.7B generates real decisions and continuations, with Lean 4.19 checking each submitted proof. Twenty-four elementary statements supply 48 matched failure traces and three decoding replicates. The respective one-attempt verification rates are 9.7\% with diagnostics hidden, 9.7\% for selector access alone, 8.3\% for executor access alone, and 8.3\% for both roles. With diagnostics hidden, always continuing at the latest legal checkpoint reaches 24.3\%. A history-free restart reaches 9.7\%. We also evaluate presentation sensitivity and gather naturally rejected tactics on public textbook exercises. The greedy router always chooses option A. A six-permutation control and within-generation budget comparison probe this interface limitation and the verification floor. These estimates concern bounded inference with one frozen model.
+\end{abstract}
+
+\section{Paired interventions}
+Let $x$ denote a failed attempt with a finite set of legal checkpoints $\mathcal A(x)$. A selector $\pi_r(a\mid x)$ chooses a checkpoint under diagnostic visibility $r\in\{0,1\}$. A frozen executor given that checkpoint and visibility $e$ produces a suffix. Let $q_e(x,a)$ be the probability that the complete unmodified theorem verifies under the suffix budget. The selector can transmit only a checkpoint identifier. The four policy values are
+\[
+ S_{re}=\mathbb E_x\!\left[\sum_{a\in\mathcal A(x)}\pi_r(a\mid x)\,q_e(x,a)\right].
+\]
+All roles retain their ordinary proof-state information and the rejected command. The experiment measures what explicitly exposing the compiler message adds to that information. In a fully specified formal environment the message is a deterministic function of the prior state and command. A bounded model may benefit from receiving that computation directly.
+
+The pure selection contrast at hidden executor feedback is $S_{10}-S_{00}$. With a deterministic selector and shared per-action sampling noise, let $A_r$ be the selected checkpoint and $Y_{a,e}$ its observed verification indicator. Pointwise,
+\[
+ Y_{A_1,0}-Y_{A_0,0}=\mathbf 1\{A_1\ne A_0\}\big(Y_{A_1,0}-Y_{A_0,0}\big).
+\]
+Thus a small switch rate bounds the achievable absolute selection effect. More generally, writing $\operatorname{span}(q)=\max_a q(a)-\min_a q(a)$ and $\operatorname{TV}$ for total variation gives
+\[
+ |S_{10}-S_{00}|\ \leq\ \mathbb E_x\!\left[\operatorname{TV}(\pi_1,\pi_0)\,\operatorname{span}(q_0(x,\cdot))\right].
+\]
+To see this, subtract $\min_a q_0$ inside the signed sum and bound the contribution of the positive mass of $\pi_1-\pi_0$. Apply the same argument to its negative. This elementary bound separates movement of the policy from variation in the value of the available actions. The interaction also has a direct interpretation:
+\[
+ S_{11}-S_{10}-S_{01}+S_{00}
+ =\mathbb E_x \sum_a (\pi_1-\pi_0)(a\mid x)\,(q_1-q_0)(x,a).
+\]
+It captures whether routing shifts toward the actions on which the executor benefits more from seeing the message.
+
+\section{Controlled failure traces}
+We construct eight elementary families with three foil variants each. For each theorem one accepted prefix commits to a provable disjunct and a second prefix commits to a disjunct falsified by an explicit assignment. Both then encounter the same rejected tactic. The root, the state immediately before the disjunct choice, and the latest valid state are saved. A checked proof certifies the original statement and a second checked proof certifies a counterexample to universally finishing the wrong branch. Across the 24 statements, each of the six option orders occurs four times. Ground-truth viability labels and reference proofs are hidden from the model.
+
+We use a 4-bit frozen checkpoint and prefill an empty closed thinking block in the chat template. The selector greedily emits a single letter and the executor samples up to 48 tokens at temperature 0.4. The hidden and detailed conditions reserve an equal 64-token input field, padding with periods. Padding controls length but can itself affect model behavior. The same seed is requested for a theorem, checkpoint, and replicate across visibility interventions. Batched CPU decoding can vary even at a fixed seed. For each episode and seed we measure two selections and all six forced continuations. A policy receives credit for exactly one chosen continuation. A successful script must typecheck in a fresh Lean process, close the original theorem, and pass an axiom allowlist. We compare fixed checkpoints, a clean restart with no failure history, and two option-presentation interventions.
+
+\section{Results}
+\begin{center}\begin{tabular}{lrr}\toprule
+Selector sees message & Executor hidden & Executor sees message \\\midrule
+No & 14 & 12 \\
+Yes & 14 & 12 \\\bottomrule\end{tabular}\end{center}
+Each entry is the number of verified one-attempt outcomes out of 144 matched episode--seed observations. Three samples of the same trace are repeated measurements. The selection-only difference is 0.00 percentage points (theorem-resampled 95\% interval [0.00, 0.00]). The execution-only difference is -1.39 (interval [-6.25, +3.47]). The joint difference is -1.39 and the interaction is 0.00 percentage points. Resampling keeps the two traces and three repetitions of each theorem together. The eight families and the small corpus constrain external validity.
+
+The selector changed checkpoint in 0 of 144 comparisons. Renaming option letters while holding their descriptions in place changed 48 of 48 actions. Reordering the intact labeled descriptions changed 0 of 48 actions. Forcing the latest checkpoint in the certified dead-end traces produced zero verified proofs under either executor condition. The success counts for fresh restarts and fixed pre-branch continuation are 14/144 and 9/144 with no explicit diagnostics. Actual input and output token totals depend on the checkpoint. These are output-capped comparisons. Among 192 repeated prompt-hash and seed groups, 16 included different verification outcomes. We therefore reuse the exact recorded suffix when two policies choose the same action. Allowing the executor to see the diagnostic gained four observations and lost six. The zero routing contrast in this interface is mechanical and says little about semantic routing competence.
+
+\textbf{Audit cost.} With $N$ paired decisions and $m$ switches, recording only the distinct chosen checkpoints under both executor conditions requires $2N+2m$ continuation calls. The selection-only contrast needs only $2m$ continuations on switched pairs. On the recorded calls, 288 instead of 864 continuations reconstruct the four absolute counts exactly. Both designs require the selector calls. The full panel additionally supports comparisons with every fixed checkpoint. Reduced replay is an offline measurement economy. It does not imply the same reduction in deployed latency.
+
+\section{Post-hoc interface and budget checks}
+\textbf{Balanced option scores.} After observing the greedy letter preference, we average the log probability of each semantic action's option token over all six assignments of actions to A/B/C, holding labeled row order fixed. This treats the initial label assignment symmetrically and costs six router evaluations per decision. The four controlled success counts in the order (neither, selector only, executor only, both) are 15, 15, 20, 15 out of 144. The message changed 15/48 distinct decisions. With executor diagnostics hidden, five observations changed from failed to verified and five changed in the opposite direction. Giving only the executor the message yielded a net change of +3.47 percentage points (theorem-resampled 95\% interval [$-1.39$, $+9.03$]). Without feedback this router chose the root, pre-branch, and latest state on 20, 22, 6 of 48 distinct traces, respectively. Without feedback it stayed at the latest checkpoint in 3/24 certified dead-end traces and 3/24 still-viable traces. All compared routers score existing forced-action continuations.
+
+Let $\sigma$ map each action to its printed label. Suppose the logit of the letter naming $a$ is $u_a+b_{\sigma(a)}+h_{\sigma,a}$. The mean log score of $a$ is $u_a+C+\tfrac16\sum_\sigma h_{\sigma,a}$: each letter occurs twice and the average log normalizer is common to all actions. With $h=0$ the semantic logit ranking is recovered exactly. If $|h_{\sigma,a}|\leq \epsilon$, pairwise score differences deviate from $u_a-u_b$ by at most $2\epsilon$. Even the exact semantic logit $u_a$ need not predict $q_e(x,a)$, the chance of producing a verified proof.
+ 
+\textbf{Natural failures.}
+The model attempted all 24 exercises in Chapter 3 of Theorem Proving in Lean 4 twice, using at most six single-line tactics per attempt. Of 48 attempts, twenty failed the format gate, twelve had too few distinct states, one solved the problem, and fifteen yielded eligible first rejections across thirteen distinct exercises. The first eligible seed on each of the first twelve eligible theorems in source order entered the transfer panel. A new repair replicate yielded zero verified proofs in all four cells (0/12 in each), and none among the 72 forced continuations. Fifty-eight of those continuations exhausted the 48-token cap.
+
+\textbf{Nested token budgets.} We sampled a fresh 192-token continuation for each of the 72 forced actions on the same twelve natural failures. The same completion was checked after its first 48 tokens and again after its full output. The check verified 0/72 short prefixes and 5/72 long outputs (5 gains and 0 losses). Under full feedback the greedy deployed policy verified 0/12 and 0/12 at the two caps, respectively. The six-permutation policy verified 0/12 and 0/12. At 192 tokens the four greedy scores were 2, 2, 0, and 0 out of 12, compared with 0, 1, 0, and 0 for the permutation router (neither, selector only, executor only, both). Each deployed decision takes credit for exactly one continuation. A prompt with a prefix-decoding mismatch was retried with the same seed; all included pairs passed the prefix check. The few trials and the selection of eligible failures limit inference about other tasks.
+
+\section{Interpretation}
+Raw action identifiers can mask the distinction between semantic selection and presentation preference. When forced continuations themselves rarely verify, comparisons between routers have little resolution. A next test is to measure the two channels on unused problem families with a budget that yields enough verified repairs for comparisons. A training comparison should swap matched base and feedback-distilled selectors while holding the executor fixed, then fix checkpoints and swap the executors. The artifact includes every discovery outcome, raw model generations, token counts, exact offline replay and Lean certificates. Rebuilding the source from raw outputs and independently checking every distinct successful program verified 58 scripts across 127 successful log records, including the exploratory budgets.
+
+\section*{Related work and materials}
+\small
+Narozniak et al., \href{https://arxiv.org/abs/2605.30861}{\emph{Distilling LLM Feedback for Lean Theorem Proving}} (2026), study privileged feedback during training.
+
+R\"ognvaldsson et al., \href{https://arxiv.org/abs/2606.04883}{\emph{Optimizing the Cost-Quality Tradeoff of Agentic Theorem Provers in Lean}} (2026), use failure history for continuation and restart decisions. Deng et al., \href{https://arxiv.org/abs/2610.26942}{\emph{Fix, Not Just Resample}} (2026), study bounded repair of rejected tactics.
+
+Zheng et al., \href{https://arxiv.org/abs/2309.03882}{\emph{Large Language Models Are Not Robust Multiple Choice Selectors}} (ICLR 2024), document option-ID bias and inference-time calibration.
+
+Avigad, de Moura, Kong and Ullrich, \href{https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/}{\emph{Theorem Proving in Lean 4}}, Chapter 3 exercises. The model and runtime provenance appear in the experiment manifests.
+\end{document}

@@ -1,0 +1,66 @@
+{
+  "accepted_calls": {
+    "parent": 39,
+    "child": 52
+  },
+  "unique_generated_sources": 51,
+  "recompiled": 51,
+  "certificates_recompiled": 24,
+  "certificates": {
+    "H01/dead_end": [],
+    "H01/reachable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "H02/dead_end": [],
+    "H02/reachable": [
+      "propext"
+    ],
+    "H03/dead_end": [],
+    "H03/reachable": [],
+    "H04/dead_end": [],
+    "H04/reachable": [
+      "propext"
+    ],
+    "H05/dead_end": [],
+    "H05/reachable": [
+      "propext"
+    ],
+    "H06/dead_end": [
+      "propext",
+      "Quot.sound"
+    ],
+    "H06/reachable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "H07/dead_end": [
+      "propext",
+      "Quot.sound"
+    ],
+    "H07/reachable": [
+      "propext"
+    ],
+    "H08/dead_end": [],
+    "H08/reachable": [],
+    "H09/dead_end": [],
+    "H09/reachable": [
+      "propext"
+    ],
+    "H10/dead_end": [],
+    "H10/reachable": [],
+    "H11/dead_end": [],
+    "H11/reachable": [
+      "propext"
+    ],
+    "H12/dead_end": [],
+    "H12/reachable": [
+      "propext"
+    ]
+  },
+  "allowlist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

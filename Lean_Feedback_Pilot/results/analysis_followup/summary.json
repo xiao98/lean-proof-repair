@@ -1,0 +1,299 @@
+{
+  "permutation": {
+    "controlled": {
+      "units": 144,
+      "episodes": 48,
+      "counts": {
+        "S00": 15,
+        "S10": 15,
+        "S01": 20,
+        "S11": 15
+      },
+      "route_switches_episodes": 15,
+      "choices_by_episode": {
+        "0": {
+          "root": 20,
+          "branch": 22,
+          "last": 6
+        },
+        "1": {
+          "root": 28,
+          "branch": 19,
+          "last": 1
+        }
+      },
+      "choices_by_failure_type": {
+        "dead_end": {
+          "0": {
+            "root": 9,
+            "branch": 12,
+            "last": 3
+          },
+          "1": {
+            "root": 13,
+            "branch": 10,
+            "last": 1
+          }
+        },
+        "reachable": {
+          "0": {
+            "branch": 10,
+            "last": 3,
+            "root": 11
+          },
+          "1": {
+            "branch": 9,
+            "root": 15
+          }
+        }
+      },
+      "median_winning_margin_log_units": 0.05643055910820238,
+      "option_A_is_largest": 576,
+      "calls": 576,
+      "input_tokens": 198948,
+      "output_tokens": 576,
+      "effects": {
+        "selection": {
+          "mean": 0.0,
+          "positive": 5,
+          "negative": 5,
+          "zero": 134,
+          "theorems": 24,
+          "theorem_bootstrap_95": [
+            -0.05555555555555555,
+            0.05555555555555555
+          ],
+          "leave_one_family_out": [
+            -0.015873015873015872,
+            0.015873015873015872
+          ]
+        },
+        "execution": {
+          "mean": 0.034722222222222224,
+          "positive": 9,
+          "negative": 4,
+          "zero": 131,
+          "theorems": 24,
+          "theorem_bootstrap_95": [
+            -0.013888888888888888,
+            0.09027777777777778
+          ],
+          "leave_one_family_out": [
+            0.015873015873015872,
+            0.05555555555555555
+          ]
+        },
+        "selection_with_execution_visible": {
+          "mean": -0.034722222222222224,
+          "positive": 1,
+          "negative": 6,
+          "zero": 137,
+          "theorems": 24,
+          "theorem_bootstrap_95": [
+            -0.08333333333333333,
+            0.006944444444444444
+          ],
+          "leave_one_family_out": [
+            -0.03968253968253968,
+            -0.023809523809523808
+          ]
+        },
+        "ensemble_minus_greedy_hidden": {
+          "mean": 0.006944444444444444,
+          "positive": 10,
+          "negative": 9,
+          "zero": 125,
+          "theorems": 24,
+          "theorem_bootstrap_95": [
+            -0.07638888888888888,
+            0.09027777777777778
+          ],
+          "leave_one_family_out": [
+            -0.007936507936507936,
+            0.047619047619047616
+          ]
+        },
+        "interaction": {
+          "mean": -0.034722222222222224,
+          "positive": 1,
+          "negative": 6,
+          "zero": 137,
+          "theorems": 24,
+          "theorem_bootstrap_95": [
+            -0.06944444444444443,
+            -0.006944444444444444
+          ],
+          "leave_one_family_out": [
+            -0.03968253968253968,
+            -0.015873015873015872
+          ]
+        }
+      }
+    },
+    "transfer": {
+      "units": 12,
+      "episodes": 12,
+      "counts": {
+        "S00": 0,
+        "S10": 0,
+        "S01": 0,
+        "S11": 0
+      },
+      "route_switches_episodes": 4,
+      "choices_by_episode": {
+        "0": {
+          "last": 5,
+          "root": 5,
+          "branch": 2
+        },
+        "1": {
+          "root": 7,
+          "last": 3,
+          "branch": 2
+        }
+      },
+      "choices_by_failure_type": {
+        "observed": {
+          "0": {
+            "last": 5,
+            "root": 5,
+            "branch": 2
+          },
+          "1": {
+            "root": 7,
+            "last": 3,
+            "branch": 2
+          }
+        }
+      },
+      "median_winning_margin_log_units": 0.0677374664229522,
+      "option_A_is_largest": 144,
+      "calls": 144,
+      "input_tokens": 50736,
+      "output_tokens": 144,
+      "effects": {
+        "selection": {
+          "mean": 0,
+          "positive": 0,
+          "negative": 0,
+          "zero": 12,
+          "theorems": 12,
+          "theorem_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_family_out": [
+            0,
+            0
+          ]
+        },
+        "execution": {
+          "mean": 0,
+          "positive": 0,
+          "negative": 0,
+          "zero": 12,
+          "theorems": 12,
+          "theorem_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_family_out": [
+            0,
+            0
+          ]
+        },
+        "selection_with_execution_visible": {
+          "mean": 0,
+          "positive": 0,
+          "negative": 0,
+          "zero": 12,
+          "theorems": 12,
+          "theorem_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_family_out": [
+            0,
+            0
+          ]
+        },
+        "ensemble_minus_greedy_hidden": {
+          "mean": 0,
+          "positive": 0,
+          "negative": 0,
+          "zero": 12,
+          "theorems": 12,
+          "theorem_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_family_out": [
+            0,
+            0
+          ]
+        },
+        "interaction": {
+          "mean": 0,
+          "positive": 0,
+          "negative": 0,
+          "zero": 12,
+          "theorems": 12,
+          "theorem_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_family_out": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "nested_budget": {
+    "units": 12,
+    "counts": {
+      "48": {
+        "forced_successes": 0,
+        "forced_total": 72,
+        "theorems_with_any_verified": 0,
+        "greedy": {
+          "S00": 0,
+          "S10": 0,
+          "S01": 0,
+          "S11": 0
+        },
+        "permutation": {
+          "S00": 0,
+          "S10": 0,
+          "S01": 0,
+          "S11": 0
+        }
+      },
+      "192": {
+        "forced_successes": 5,
+        "forced_total": 72,
+        "theorems_with_any_verified": 2,
+        "greedy": {
+          "S00": 2,
+          "S10": 2,
+          "S01": 0,
+          "S11": 0
+        },
+        "permutation": {
+          "S00": 0,
+          "S10": 1,
+          "S01": 0,
+          "S11": 0
+        }
+      }
+    },
+    "paired_changes_forced": {
+      "unchanged": 67,
+      "gain": 5
+    },
+    "raw_uses_over_48_tokens": 61,
+    "long_limit_stops": 24,
+    "output_tokens": 8205
+  }
+}

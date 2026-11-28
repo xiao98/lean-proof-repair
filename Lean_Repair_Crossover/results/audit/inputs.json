@@ -1,0 +1,6 @@
+{
+  "episodes": 36,
+  "checkpoint_occurrences": 108,
+  "distinct_accepted_prefixes_replayed": 84,
+  "rejected_commands_reproduced": 36
+}

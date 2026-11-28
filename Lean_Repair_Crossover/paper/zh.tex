@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,top=22mm,bottom=20mm,headheight=16pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec,xcolor,booktabs,array,colortbl,amsmath,amssymb,graphicx,fancyhdr,titlesec,parskip,hyperref}
+\setmainfont{Noto Sans CJK SC}\setsansfont{Noto Sans CJK SC}
+\newfontfamily\titlefont{Noto Serif CJK SC}\setmonofont[Scale=.92]{DejaVu Sans Mono}
+\XeTeXlinebreaklocale "zh" \XeTeXlinebreakskip=0pt plus .6pt
+\definecolor{ink}{HTML}{193239}\definecolor{accent}{HTML}{236560}\definecolor{pale}{HTML}{E9F2F0}\definecolor{muted}{HTML}{51686C}
+\color{ink}\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={自蒸馏改变了 Lean 证明修复的哪一步？}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\renewcommand\arraystretch{1.35}
+\titleformat{\section}{\titlefont\bfseries\color{accent}\fontsize{23}{29}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\bfseries\color{accent}\fontsize{13}{19}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setcounter{secnumdepth}{-1}\pagestyle{fancy}\fancyhf{}
+\lhead{\color{accent}\small 学习与推理　/　Lean 证明修复}
+\rhead{\small\color{muted}配对实验　·　2026 年 11 月 28 日}
+\lfoot{\small\color{muted}Qwen3 4B　·　单次续写　·　Lean 4.19.0}\rfoot{\small\color{accent}\thepage{} / 3}
+\renewcommand{\headrulewidth}{.8pt}\renewcommand{\footrulewidth}{.25pt}
+\newcommand{\hd}{\rowcolor{pale}}\newcommand{\note}[1]{{\small\color{muted}#1\par}}
+\raggedbottom\emergencystretch=1.3em
+\begin{document}\fontsize{11.5}{18.2}\selectfont
+\section{自蒸馏改变了证明修复的哪一步？}
+一次失败后，模型先要决定从哪一步重新开始，再决定从那里怎么写完证明。我们找到了同一个 4B 模型在自蒸馏前后的两套权重，让它们交叉担任选点和续写角色。在 48 次主实验尝试中，由蒸馏后模型自己选点并续写，证对 16 次。固定让同一个模型回到题首续写，证对 34 次。后者找回 23 次成功，同时丢掉 5 次原本会成功的尝试。两边都知道被拒绝的指令，续写预算相同。
+
+\subsection{四种搭配分别证对了多少次}
+P 是已经做过 Lean 微调的父模型，D 是它经过一轮自蒸馏后的直接后继。每种搭配对每条轨迹的每个种子只计一次续写，输出上限为 192 个 token。下面两列使用不同的题目和失败来源。
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule\hd 选择起点 & 续写证明 & 人工配对失败 & 教材自然失败\\\midrule
+P & P & 10 / 48 & 4 / 12\\
+D & P & 12 / 48 & 4 / 12\\
+P & D & 12 / 48 & 5 / 12\\
+D & D & 16 / 48 & 5 / 12\\\bottomrule
+\end{tabular*}
+\end{center}
+主实验共 12 道新编定理，每题一条轨迹仍能从当前位置证完，另一条已经走进死路，各用两个续写种子。教材部分从 24 道公开练习的 48 次早期模型尝试中，按既定规则取 12 道不同题，各有一条真实失败轨迹和一个新种子。
+
+\subsection{只换一个角色时，谁受益，谁受损}
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule\hd 相对 P/P & 失败变成功 & 成功变失败 & 净变化 & 95\% 区间\\\midrule
+只换选点模型 & 2 & 0 & +4.2 & [0.0, +12.5]\\
+只换续写模型 & 2 & 0 & +4.2 & [0.0, +10.4]\\\bottomrule
+\end{tabular*}\end{center}
+\note{净变化和区间均为百分点。以整道定理为单位重采样 10,000 次，每题的两条轨迹和两个种子一起抽取。区间描述对这 12 道题组成的敏感程度。}
+两代模型在 24 条主实验轨迹中有 4 条改变了选点，在 12 条自然失败轨迹中有 0 条改变了选点。D/D 相比 P/P 新增的 6 次成功可以逐一定位。H04 两个种子只需换选点，H02 和 H06 各一次只需换续写，H11 两个种子必须两者都换。两项单独变化的区间均触及零。
+
+\subsection{复核四格结果需要多少次续写？}
+本实验把所有可选起点都试了一遍，共 264 次不同的续写。若已知道两代模型的真实选点，只复现四格成功数需要 132 次。再用 Lean 证书直接判定“固定死路后必败”，剩 88 次。这里节省的是核算这张结果表的开销，选点本身仍有成本。
+\clearpage
+\section{模型是否知道什么时候该回退？}
+例如，已知自然数 $a<b$，要证 $a+k<b+k$ 或 $b+k<a+k$。选左支后，用一个 \texttt{omega} 就能结束证明。选右支也是 Lean 接受的操作，但取 $a=0,b=2,k=3$ 就能证伪这条路线。两条轨迹随后遇到同一个被拒绝的命令。模型可以回到题首、回到选分支前，或者留在当前状态。
+
+\subsection{选点行为与实际续写能力}
+在 12 条已证实的死路上，P 回退 1 次，D 回退 4 次。在 12 条仍可续写的轨迹上，P 有 11 次留在当前状态，D 有 10 次。同一道题上同时满足“可行时留下、走死时回退”的，P 有 1 道，D 有 3 道。较早状态也能证完可行的题。
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule\hd & \multicolumn{2}{c}{主实验（每列 48）} & \multicolumn{2}{c}{教材（每列 12）}\\
+\hd 强制指定的续写起点 & P & D & P & D\\\midrule
+题首 & 20 & 34 & 4 & 4\\
+中间状态 & 28 & 34 & 3 & 2\\
+最新状态 & 8 & 10 & 0 & 2\\
+三个位置至少有一次成功 & 37 & 48 & 5 & 5\\\bottomrule
+\end{tabular*}\end{center}
+配对构造使同一道题的两条轨迹共享题首状态和种子。表中“题首”的 48 次计分来自 24 次不同的实际生成。
+
+在 H04 中，错误分支要求对任意函数 $f$ 证明 $f(b)=b$，取 $f(n)=n+1$ 即得反例。P 选择留在这个分支，D 选择回到题首。让同一个 P 模型续写时，两个种子都在原位置失败、在题首成功。这里能把两次成功明确归到选点变化。
+    
+最后一行是知道三个尝试结果后才有的上限。在 12 道教材题中，两代执行器合起来有 7 道至少产出过一份可验的续写。
+\subsection{变化集中在哪些定理上}
+\begin{center}\includegraphics[width=.85\linewidth]{theorem_effects.pdf}\end{center}
+\note{每个点是一道定理。横轴是该题四次配对尝试中净增加的成功数。上排只换选点，净获益、持平、净受损的题数分别为 1、11、0。下排只换续写，分别为 2、10、0。持平也可能包含等量的得失。}
+
+\clearpage
+\section{可以从这个结果推到哪里}
+\subsection{为什么需要交叉实验}
+H11 要证正除数 $k$ 下，余数 $n\bmod k$ 等于零或小于 $k$。父模型留在“等于零”的死路。D 虽选回题首，但如果仍让 P 续写，两个种子都失败。换成 D 在题首续写，它两次都用 \texttt{Nat.mod\_lt} 证明右边。主实验中，两个角色都换掉时成功率的净差是 +12.5 个百分点，交互项为 +4.2 个百分点。
+
+选点器直接用提示词调用这两个模型，未额外训练它们做回退选择。每次轮换 A/B/C 全部六种标号，以同一位置的平均对数概率做决定。程序逐次比较两代模型实际收到的 token，续写端只看被选起点及共同信息。详细报错、命题可行性标签和参考证明均对模型隐藏。
+
+\subsection{训练方法决定了证据的适用范围}
+D 的模型卡列出 P 为父模型。D 在 \texttt{lean\_selfdistill\_r1\_train} 上全参数训练一个 epoch。Milikic 等以验证通过的自产证明为目标，使用 Lean 注释校正反馈。他们已在 Lean 4.15 和 Mathlib 环境比较过预测与真实反馈。本文的主结果对应 Lean 4.19 核心库。Narozniak、Marion 等的方法则让学生逐 token 匹配看到特权反馈的教师分布。本实验衡量公开 P/D 两套权重的差异，训练层面的因果归因还需独立训练对照。\hfill\href{https://etiennebamas.github.io/Articles/WorldModels.pdf}{世界模型论文，表 7}　\href{https://arxiv.org/abs/2605.30861}{反馈蒸馏论文}
+
+\subsection{怎样直接追问“第二条正确路线还在吗”}
+主实验测的是能否离开死路。两条正确路线的保留问题还需要一对都能成功的分支。包中有一个已通过 Lean 验证的例题。给出 $P,Q,P\to R,Q\to R$ 后，两条路线都能推出 $R$。单独移除 $P$ 或 $Q$ 的见证，另一条路线依然成立。若要检验反复推荐一条路线会不会压低另一条，可以固定初始模型、训练题和算力，把不同的推荐路线随机分配给训练副本，再分别测自由选择、强制另一条路线和屏蔽首选路线后的恢复成功率。这个例题提供了六项形式化检查，尚无模型行为结果。
+
+\subsection{如果一证完就停，会找回几次成功？}
+补充分析逐行重放同一份输出，在实际 Lean 首次确认原定理已证完时停下。按整段检查失败、但途中曾经证完的续写，P 找回 5 份，D 找回 2 份。四种搭配按 P/P、D/P、P/D、D/D 排列，主实验变为 11 / 13 / 12 / 16，教材变为 4 / 4 / 5 / 5。在同一批样本中，19 份 P 输出和 1 份 D 输出在已经证完的代码后紧接着写出错误标记。这些样本中，整段最后未通过的分别有 1 和 0 份。模型给出错误标记仍可能与最终证明通过同时发生。这一读数源于一次样例检查。父模型证 $p\land q\leftrightarrow q\land p$ 时，真实 Lean 已接受它的第一行证明，模型紧接着却写了“unsolved goals”。带错误标记的前缀去重后有 16 份，其中 16 份也通过 Lean 4.15 核心库。单独补全被截断的注释，P 和 D 各找回 1 和 0 份原本失败的续写。这些样本与逐行验证可以重叠。
+\subsection{复验记录}
+每个模型实际发出 216 次选项打分和 132 次不同的续写。P 的 39 次、D 的 52 次续写通过验证，两边合并共有 51 份不同的证明程序，已在新的 Lean 进程中逐一复验。另行复验了 24 份分支证书。小样本、单对权重、8 位量化和公开教材可能与训练数据重叠，都限制了外推。
+\end{document}

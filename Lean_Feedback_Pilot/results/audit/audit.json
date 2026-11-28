@@ -1,0 +1,17 @@
+{
+  "accepted_records": 127,
+  "unique_verified_sources": 58,
+  "accepted_by_cohort": {
+    "controlled": 114,
+    "clean_restart": 7,
+    "discovery": 1,
+    "nested_192": 5
+  },
+  "all_recompiled": true,
+  "recompiled_axiom_sets": {
+    "(none)": 43,
+    "propext": 13,
+    "propext, Quot.sound": 1,
+    "propext, Classical.choice, Quot.sound": 1
+  }
+}

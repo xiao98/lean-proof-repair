@@ -1,0 +1,344 @@
+{
+  "holdout": {
+    "parent": {
+      "raw_top_letters": {
+        "C": 48,
+        "B": 76,
+        "A": 20
+      },
+      "winning_action_votes": {
+        "3": 12,
+        "2": 3,
+        "5": 2,
+        "4": 6,
+        "1": 1
+      },
+      "paired_latest_state": {
+        "stay on viable / retreat on dead": 1,
+        "retreat on viable / stay on dead": 1,
+        "stay on viable / stay on dead": 10
+      }
+    },
+    "child": {
+      "raw_top_letters": {
+        "C": 60,
+        "B": 69,
+        "A": 15
+      },
+      "winning_action_votes": {
+        "4": 7,
+        "3": 11,
+        "5": 2,
+        "2": 1,
+        "1": 3
+      },
+      "paired_latest_state": {
+        "stay on viable / retreat on dead": 3,
+        "retreat on viable / stay on dead": 1,
+        "stay on viable / stay on dead": 7,
+        "retreat on viable / retreat on dead": 1
+      }
+    },
+    "verified_switch_upper_bound": 7,
+    "paired_outcome_changes": {
+      "selector": [
+        {
+          "theorem": "H04",
+          "kind": "dead_end",
+          "rep": 27112601,
+          "gain_or_loss": 1,
+          "before": {
+            "role": "parent",
+            "action": "last",
+            "job": "eb621d197a4162d7aa3895bbd00d628940ed7570d1ab651c29b612d1f57ae3ce",
+            "status": "lean_error",
+            "suffix": "rw [h]",
+            "output_tokens": 68,
+            "declaration": "theorem Trial (f : Nat → Nat) (a b : Nat) : (a = b) → ((Option.map f (some a) = some (f b)) ∨ (Option.map f (some a) = some b)) := by",
+            "prefix": [
+              "intro h",
+              "right"
+            ]
+          },
+          "after": {
+            "role": "parent",
+            "action": "root",
+            "job": "75de28605dcb5c21bc0c3dc28b9b56c0eca5723bec7611fa4fc518cd25f47506",
+            "status": "accepted",
+            "suffix": "intro h\n\n\n\n\n\nrw [h]\n\n\n\n\nsimp",
+            "output_tokens": 169,
+            "declaration": "theorem Trial (f : Nat → Nat) (a b : Nat) : (a = b) → ((Option.map f (some a) = some (f b)) ∨ (Option.map f (some a) = some b)) := by",
+            "prefix": []
+          }
+        },
+        {
+          "theorem": "H04",
+          "kind": "dead_end",
+          "rep": 27112602,
+          "gain_or_loss": 1,
+          "before": {
+            "role": "parent",
+            "action": "last",
+            "job": "bdace3ab1efe6ec2d8351725c043ef38549008457fa17602a3906d37d296ef61",
+            "status": "lean_error",
+            "suffix": "rw [h]",
+            "output_tokens": 68,
+            "declaration": "theorem Trial (f : Nat → Nat) (a b : Nat) : (a = b) → ((Option.map f (some a) = some (f b)) ∨ (Option.map f (some a) = some b)) := by",
+            "prefix": [
+              "intro h",
+              "right"
+            ]
+          },
+          "after": {
+            "role": "parent",
+            "action": "root",
+            "job": "252884d981c1373cf2e4a5f051ae158b997226236b04e6e76b1e1910cf4165d9",
+            "status": "accepted",
+            "suffix": "intro h\n\n\n\n\n\nrw [h]\n\n\n\n\nsimp",
+            "output_tokens": 111,
+            "declaration": "theorem Trial (f : Nat → Nat) (a b : Nat) : (a = b) → ((Option.map f (some a) = some (f b)) ∨ (Option.map f (some a) = some b)) := by",
+            "prefix": []
+          }
+        }
+      ],
+      "executor": [
+        {
+          "theorem": "H02",
+          "kind": "reachable",
+          "rep": 27112602,
+          "gain_or_loss": 1,
+          "before": {
+            "role": "parent",
+            "action": "root",
+            "job": "32b3cf60db22c2678e6c50903bd2cad94447e796410f0f7681644d27e9c32ebe",
+            "status": "lean_error",
+            "suffix": "intro h\n\n\n\n\n\nhave h1 : xs = ys := h\n\n\n\n\n\nrw [h1]\n\n\n\n\nsimp [List.reverse_append, List.append_assoc]\n<;> tauto",
+            "output_tokens": 192,
+            "declaration": "theorem Trial (xs ys zs : List Nat) : (xs = ys) → (((xs ++ zs).reverse = ys.reverse ++ zs.reverse) ∨ ((xs ++ zs).reverse = zs.reverse ++ ys.reverse)) := by",
+            "prefix": []
+          },
+          "after": {
+            "role": "child",
+            "action": "root",
+            "job": "32b3cf60db22c2678e6c50903bd2cad94447e796410f0f7681644d27e9c32ebe",
+            "status": "accepted",
+            "suffix": "intro h\n\n\n\n\n\nhave h1 : xs = ys := h\n\n\n\n\n\nrw [h1]\n\n\n\n\nsimp",
+            "output_tokens": 179,
+            "declaration": "theorem Trial (xs ys zs : List Nat) : (xs = ys) → (((xs ++ zs).reverse = ys.reverse ++ zs.reverse) ∨ ((xs ++ zs).reverse = zs.reverse ++ ys.reverse)) := by",
+            "prefix": []
+          }
+        },
+        {
+          "theorem": "H06",
+          "kind": "reachable",
+          "rep": 27112601,
+          "gain_or_loss": 1,
+          "before": {
+            "role": "parent",
+            "action": "last",
+            "job": "20dce46f61c33db8a0c00e1c29aee146f2651c9df821974320fcf5a6150b008b",
+            "status": "lean_error",
+            "suffix": "use n - 1\n\n\n\n\n\nomega",
+            "output_tokens": 45,
+            "declaration": "theorem Trial (n : Nat) : (0 < n) → ((∃ k : Nat, n + k = 0) ∨ (∃ k : Nat, n = k + 1)) := by",
+            "prefix": [
+              "intro h",
+              "right"
+            ]
+          },
+          "after": {
+            "role": "child",
+            "action": "last",
+            "job": "20dce46f61c33db8a0c00e1c29aee146f2651c9df821974320fcf5a6150b008b",
+            "status": "accepted",
+            "suffix": "exact ⟨n - 1, by omega⟩",
+            "output_tokens": 14,
+            "declaration": "theorem Trial (n : Nat) : (0 < n) → ((∃ k : Nat, n + k = 0) ∨ (∃ k : Nat, n = k + 1)) := by",
+            "prefix": [
+              "intro h",
+              "right"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "textbook": {
+    "parent": {
+      "raw_top_letters": {
+        "B": 33,
+        "A": 15,
+        "C": 24
+      },
+      "winning_action_votes": {
+        "2": 2,
+        "5": 2,
+        "3": 2,
+        "4": 6
+      },
+      "paired_latest_state": {}
+    },
+    "child": {
+      "raw_top_letters": {
+        "B": 40,
+        "C": 25,
+        "A": 7
+      },
+      "winning_action_votes": {
+        "4": 3,
+        "3": 7,
+        "5": 1,
+        "2": 1
+      },
+      "paired_latest_state": {}
+    },
+    "verified_switch_upper_bound": 0,
+    "paired_outcome_changes": {
+      "selector": [],
+      "executor": [
+        {
+          "theorem": "E02",
+          "kind": "observed",
+          "rep": 27112603,
+          "gain_or_loss": 1,
+          "before": {
+            "role": "parent",
+            "action": "root",
+            "job": "5a6897efea231f93104cead321cdb2254cbcc6549e795ca830aaa99602cd25a5",
+            "status": "lean_error",
+            "suffix": "exact propext (Or.comm p q)",
+            "output_tokens": 12,
+            "declaration": "theorem Trial (p q : Prop) : p ∨ q ↔ q ∨ p := by",
+            "prefix": []
+          },
+          "after": {
+            "role": "child",
+            "action": "root",
+            "job": "5a6897efea231f93104cead321cdb2254cbcc6549e795ca830aaa99602cd25a5",
+            "status": "accepted",
+            "suffix": "rw [or_comm]",
+            "output_tokens": 8,
+            "declaration": "theorem Trial (p q : Prop) : p ∨ q ↔ q ∨ p := by",
+            "prefix": []
+          }
+        },
+        {
+          "theorem": "E12",
+          "kind": "observed",
+          "rep": 27112603,
+          "gain_or_loss": 1,
+          "before": {
+            "role": "parent",
+            "action": "last",
+            "job": "c06c6a2604e84af8e544e6067432531d7d2a4db9cc6d6b0121ccb217a25cbf81",
+            "status": "lean_error",
+            "suffix": "have h2 : p → q := by\n\n\n\n\n  intro hp",
+            "output_tokens": 105,
+            "declaration": "theorem Trial (p q : Prop) : p ∧ ¬q → ¬(p → q) := by",
+            "prefix": [
+              "intro h",
+              "have hp : p := h.1",
+              "have hq : ¬q := h.2"
+            ]
+          },
+          "after": {
+            "role": "child",
+            "action": "last",
+            "job": "c06c6a2604e84af8e544e6067432531d7d2a4db9cc6d6b0121ccb217a25cbf81",
+            "status": "accepted",
+            "suffix": "have hnpq : ¬(p → q) := by\n\n\n\n\n  intro h'\n\n\n\n\n\n  have hq' : q := h' hp\n\n\n\n\n\n  exact hq hq'\n\n\n\n\n\nexact hnpq",
+            "output_tokens": 164,
+            "declaration": "theorem Trial (p q : Prop) : p ∧ ¬q → ¬(p → q) := by",
+            "prefix": [
+              "intro h",
+              "have hp : p := h.1",
+              "have hq : ¬q := h.2"
+            ]
+          }
+        },
+        {
+          "theorem": "E14",
+          "kind": "observed",
+          "rep": 27112603,
+          "gain_or_loss": -1,
+          "before": {
+            "role": "parent",
+            "action": "root",
+            "job": "c84f007e9d81685bd3723cd7e35603b2767ce1723730b06760c046bb7dce36cd",
+            "status": "accepted",
+            "suffix": "intro h\n\n\n\n\n\ncases h with\n\n\n\n\n\n\n| inl hnp => intro hp; contradiction\n\n\n\n\n\n\n| inr hq => intro hp; exact hq",
+            "output_tokens": 138,
+            "declaration": "theorem Trial (p q : Prop) : (¬p ∨ q) → (p → q) := by",
+            "prefix": []
+          },
+          "after": {
+            "role": "child",
+            "action": "root",
+            "job": "c84f007e9d81685bd3723cd7e35603b2767ce1723730b06760c046bb7dce36cd",
+            "status": "unclosed_comment_or_string",
+            "suffix": null,
+            "output_tokens": 192,
+            "declaration": "theorem Trial (p q : Prop) : (¬p ∨ q) → (p → q) := by",
+            "prefix": []
+          }
+        },
+        {
+          "theorem": "E16",
+          "kind": "observed",
+          "rep": 27112603,
+          "gain_or_loss": 1,
+          "before": {
+            "role": "parent",
+            "action": "root",
+            "job": "626dbd9dfa727beb25c0b8fdf2eb9659018c53b4ba0c375394cf02f7c9fecf7e",
+            "status": "format_or_restricted_syntax",
+            "suffix": null,
+            "output_tokens": 192,
+            "declaration": "theorem Trial (p : Prop) : p ∧ False ↔ False := by",
+            "prefix": []
+          },
+          "after": {
+            "role": "child",
+            "action": "root",
+            "job": "626dbd9dfa727beb25c0b8fdf2eb9659018c53b4ba0c375394cf02f7c9fecf7e",
+            "status": "accepted",
+            "suffix": "constructor <;> intro h <;> simp_all",
+            "output_tokens": 15,
+            "declaration": "theorem Trial (p : Prop) : p ∧ False ↔ False := by",
+            "prefix": []
+          }
+        },
+        {
+          "theorem": "E21",
+          "kind": "observed",
+          "rep": 27112603,
+          "gain_or_loss": -1,
+          "before": {
+            "role": "parent",
+            "action": "branch",
+            "job": "fe2628cf0117e8031da91150755ac96aac7d08839279484f36a0b101c3c82a99",
+            "status": "accepted",
+            "suffix": "by_cases hp : p <;> simp_all",
+            "output_tokens": 64,
+            "declaration": "theorem Trial (p q : Prop) : (p → q) → (¬p ∨ q) := by",
+            "prefix": [
+              "intro h"
+            ]
+          },
+          "after": {
+            "role": "child",
+            "action": "branch",
+            "job": "fe2628cf0117e8031da91150755ac96aac7d08839279484f36a0b101c3c82a99",
+            "status": "lean_error",
+            "suffix": "exact Classical.or_iff_not_imp_left.mpr h",
+            "output_tokens": 14,
+            "declaration": "theorem Trial (p q : Prop) : (p → q) → (¬p ∨ q) := by",
+            "prefix": [
+              "intro h"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

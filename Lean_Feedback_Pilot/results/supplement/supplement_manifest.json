@@ -1,0 +1,11 @@
+{
+  "weights_sha256": "4f0b629850d8168e6c3c1ce2cb604a515db4bc5d35d8399c06f91797825b0802",
+  "episode_sha256": "96f160564e5e943071746beb0beec2deb175d9ebcde052900f2e9a10a041f7de",
+  "source_sha256": "b67e1631fd9e54ff75461c4d426810ad1d81f8375ab0e5d8bb585347ef1e1045",
+  "primary_seeds": [
+    20261126,
+    20261127,
+    20261128
+  ],
+  "tasks": 168
+}

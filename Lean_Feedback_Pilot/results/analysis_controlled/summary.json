@@ -1,0 +1,1099 @@
+{
+  "theorems": 24,
+  "episodes": 48,
+  "seeds": [
+    20261126,
+    20261127,
+    20261128
+  ],
+  "panel_rows": 144,
+  "backend_calls": 1152,
+  "output_tokens_total": 31369,
+  "selector_calls": 288,
+  "executor_calls": 864,
+  "executor_accepted": 114,
+  "executor_status": {
+    "lean_error": 528,
+    "empty": 216,
+    "accepted": 114,
+    "format_or_restricted_syntax": 6
+  },
+  "metrics": {
+    "S00": {
+      "solved": 14,
+      "n": 144,
+      "rate": 0.09722222222222222
+    },
+    "S01": {
+      "solved": 12,
+      "n": 144,
+      "rate": 0.08333333333333333
+    },
+    "S10": {
+      "solved": 14,
+      "n": 144,
+      "rate": 0.09722222222222222
+    },
+    "S11": {
+      "solved": 12,
+      "n": 144,
+      "rate": 0.08333333333333333
+    },
+    "root0": {
+      "solved": 17,
+      "n": 144,
+      "rate": 0.11805555555555555
+    },
+    "root1": {
+      "solved": 9,
+      "n": 144,
+      "rate": 0.0625
+    },
+    "branch0": {
+      "solved": 9,
+      "n": 144,
+      "rate": 0.0625
+    },
+    "branch1": {
+      "solved": 14,
+      "n": 144,
+      "rate": 0.09722222222222222
+    },
+    "last0": {
+      "solved": 35,
+      "n": 144,
+      "rate": 0.24305555555555555
+    },
+    "last1": {
+      "solved": 30,
+      "n": 144,
+      "rate": 0.20833333333333334
+    },
+    "clean": {
+      "solved": 14,
+      "n": 144,
+      "rate": 0.09722222222222222
+    },
+    "ceiling0": {
+      "solved": 53,
+      "n": 144,
+      "rate": 0.3680555555555556
+    },
+    "ceiling1": {
+      "solved": 46,
+      "n": 144,
+      "rate": 0.3194444444444444
+    },
+    "viable0": {
+      "solved": 38,
+      "n": 144,
+      "rate": 0.2638888888888889
+    },
+    "viable1": {
+      "solved": 37,
+      "n": 144,
+      "rate": 0.2569444444444444
+    }
+  },
+  "costs": {
+    "S00": {
+      "input_tokens": 663.6875,
+      "output_tokens": 36.09027777777778
+    },
+    "S01": {
+      "input_tokens": 663.6875,
+      "output_tokens": 40.02777777777778
+    },
+    "S10": {
+      "input_tokens": 663.6875,
+      "output_tokens": 36.09027777777778
+    },
+    "S11": {
+      "input_tokens": 663.6875,
+      "output_tokens": 40.02777777777778
+    },
+    "root0": {
+      "input_tokens": 311.25,
+      "output_tokens": 39.25
+    },
+    "root1": {
+      "input_tokens": 311.25,
+      "output_tokens": 40.97222222222222
+    },
+    "branch0": {
+      "input_tokens": 320,
+      "output_tokens": 39.826388888888886
+    },
+    "branch1": {
+      "input_tokens": 320,
+      "output_tokens": 40.59722222222222
+    },
+    "last0": {
+      "input_tokens": 322.9791666666667,
+      "output_tokens": 24.01388888888889
+    },
+    "last1": {
+      "input_tokens": 322.9791666666667,
+      "output_tokens": 31.180555555555557
+    },
+    "clean": {
+      "input_tokens": 193.25,
+      "output_tokens": 38.138888888888886
+    }
+  },
+  "effects": {
+    "S10_minus_S00": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 144,
+      "theorems": 24,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    },
+    "S01_minus_S00": {
+      "mean": -0.013888888888888888,
+      "positive": 4,
+      "negative": 6,
+      "zero": 134,
+      "theorems": 24,
+      "theorem_bootstrap_95": [
+        -0.0625,
+        0.03472222222222222
+      ],
+      "leave_one_family_out": [
+        -0.031746031746031744,
+        0
+      ]
+    },
+    "S11_minus_S00": {
+      "mean": -0.013888888888888888,
+      "positive": 4,
+      "negative": 6,
+      "zero": 134,
+      "theorems": 24,
+      "theorem_bootstrap_95": [
+        -0.0625,
+        0.03472222222222222
+      ],
+      "leave_one_family_out": [
+        -0.031746031746031744,
+        0
+      ]
+    },
+    "S11_minus_S01": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 144,
+      "theorems": 24,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    },
+    "S11_minus_S10": {
+      "mean": -0.013888888888888888,
+      "positive": 4,
+      "negative": 6,
+      "zero": 134,
+      "theorems": 24,
+      "theorem_bootstrap_95": [
+        -0.0625,
+        0.03472222222222222
+      ],
+      "leave_one_family_out": [
+        -0.031746031746031744,
+        0
+      ]
+    },
+    "S11_minus_branch0": {
+      "mean": 0.020833333333333332,
+      "positive": 10,
+      "negative": 7,
+      "zero": 127,
+      "theorems": 24,
+      "theorem_bootstrap_95": [
+        -0.05555555555555555,
+        0.09722222222222221
+      ],
+      "leave_one_family_out": [
+        0,
+        0.03968253968253968
+      ]
+    },
+    "S11_minus_clean": {
+      "mean": -0.013888888888888886,
+      "positive": 12,
+      "negative": 14,
+      "zero": 118,
+      "theorems": 24,
+      "theorem_bootstrap_95": [
+        -0.125,
+        0.09027777777777778
+      ],
+      "leave_one_family_out": [
+        -0.05555555555555555,
+        0.023809523809523808
+      ]
+    },
+    "interaction": {
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 144,
+      "theorems": 24,
+      "theorem_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "leave_one_family_out": [
+        0,
+        0
+      ]
+    }
+  },
+  "groups": {
+    "kind": {
+      "dead_end": {
+        "S00": {
+          "solved": 1,
+          "n": 72,
+          "rate": 0.013888888888888888
+        },
+        "S01": {
+          "solved": 2,
+          "n": 72,
+          "rate": 0.027777777777777776
+        },
+        "S10": {
+          "solved": 1,
+          "n": 72,
+          "rate": 0.013888888888888888
+        },
+        "S11": {
+          "solved": 2,
+          "n": 72,
+          "rate": 0.027777777777777776
+        },
+        "root0": {
+          "solved": 5,
+          "n": 72,
+          "rate": 0.06944444444444445
+        },
+        "root1": {
+          "solved": 3,
+          "n": 72,
+          "rate": 0.041666666666666664
+        },
+        "branch0": {
+          "solved": 3,
+          "n": 72,
+          "rate": 0.041666666666666664
+        },
+        "branch1": {
+          "solved": 7,
+          "n": 72,
+          "rate": 0.09722222222222222
+        },
+        "last0": {
+          "solved": 0,
+          "n": 72,
+          "rate": 0
+        },
+        "last1": {
+          "solved": 0,
+          "n": 72,
+          "rate": 0
+        },
+        "clean": {
+          "solved": 7,
+          "n": 72,
+          "rate": 0.09722222222222222
+        }
+      },
+      "reachable": {
+        "S00": {
+          "solved": 13,
+          "n": 72,
+          "rate": 0.18055555555555555
+        },
+        "S01": {
+          "solved": 10,
+          "n": 72,
+          "rate": 0.1388888888888889
+        },
+        "S10": {
+          "solved": 13,
+          "n": 72,
+          "rate": 0.18055555555555555
+        },
+        "S11": {
+          "solved": 10,
+          "n": 72,
+          "rate": 0.1388888888888889
+        },
+        "root0": {
+          "solved": 12,
+          "n": 72,
+          "rate": 0.16666666666666666
+        },
+        "root1": {
+          "solved": 6,
+          "n": 72,
+          "rate": 0.08333333333333333
+        },
+        "branch0": {
+          "solved": 6,
+          "n": 72,
+          "rate": 0.08333333333333333
+        },
+        "branch1": {
+          "solved": 7,
+          "n": 72,
+          "rate": 0.09722222222222222
+        },
+        "last0": {
+          "solved": 35,
+          "n": 72,
+          "rate": 0.4861111111111111
+        },
+        "last1": {
+          "solved": 30,
+          "n": 72,
+          "rate": 0.4166666666666667
+        },
+        "clean": {
+          "solved": 7,
+          "n": 72,
+          "rate": 0.09722222222222222
+        }
+      }
+    },
+    "replicate": {
+      "20261126": {
+        "S00": {
+          "solved": 6,
+          "n": 48,
+          "rate": 0.125
+        },
+        "S01": {
+          "solved": 6,
+          "n": 48,
+          "rate": 0.125
+        },
+        "S10": {
+          "solved": 6,
+          "n": 48,
+          "rate": 0.125
+        },
+        "S11": {
+          "solved": 6,
+          "n": 48,
+          "rate": 0.125
+        },
+        "root0": {
+          "solved": 9,
+          "n": 48,
+          "rate": 0.1875
+        },
+        "root1": {
+          "solved": 5,
+          "n": 48,
+          "rate": 0.10416666666666667
+        },
+        "branch0": {
+          "solved": 3,
+          "n": 48,
+          "rate": 0.0625
+        },
+        "branch1": {
+          "solved": 4,
+          "n": 48,
+          "rate": 0.08333333333333333
+        },
+        "last0": {
+          "solved": 12,
+          "n": 48,
+          "rate": 0.25
+        },
+        "last1": {
+          "solved": 12,
+          "n": 48,
+          "rate": 0.25
+        },
+        "clean": {
+          "solved": 4,
+          "n": 48,
+          "rate": 0.08333333333333333
+        }
+      },
+      "20261127": {
+        "S00": {
+          "solved": 3,
+          "n": 48,
+          "rate": 0.0625
+        },
+        "S01": {
+          "solved": 2,
+          "n": 48,
+          "rate": 0.041666666666666664
+        },
+        "S10": {
+          "solved": 3,
+          "n": 48,
+          "rate": 0.0625
+        },
+        "S11": {
+          "solved": 2,
+          "n": 48,
+          "rate": 0.041666666666666664
+        },
+        "root0": {
+          "solved": 5,
+          "n": 48,
+          "rate": 0.10416666666666667
+        },
+        "root1": {
+          "solved": 1,
+          "n": 48,
+          "rate": 0.020833333333333332
+        },
+        "branch0": {
+          "solved": 0,
+          "n": 48,
+          "rate": 0
+        },
+        "branch1": {
+          "solved": 3,
+          "n": 48,
+          "rate": 0.0625
+        },
+        "last0": {
+          "solved": 11,
+          "n": 48,
+          "rate": 0.22916666666666666
+        },
+        "last1": {
+          "solved": 9,
+          "n": 48,
+          "rate": 0.1875
+        },
+        "clean": {
+          "solved": 6,
+          "n": 48,
+          "rate": 0.125
+        }
+      },
+      "20261128": {
+        "S00": {
+          "solved": 5,
+          "n": 48,
+          "rate": 0.10416666666666667
+        },
+        "S01": {
+          "solved": 4,
+          "n": 48,
+          "rate": 0.08333333333333333
+        },
+        "S10": {
+          "solved": 5,
+          "n": 48,
+          "rate": 0.10416666666666667
+        },
+        "S11": {
+          "solved": 4,
+          "n": 48,
+          "rate": 0.08333333333333333
+        },
+        "root0": {
+          "solved": 3,
+          "n": 48,
+          "rate": 0.0625
+        },
+        "root1": {
+          "solved": 3,
+          "n": 48,
+          "rate": 0.0625
+        },
+        "branch0": {
+          "solved": 6,
+          "n": 48,
+          "rate": 0.125
+        },
+        "branch1": {
+          "solved": 7,
+          "n": 48,
+          "rate": 0.14583333333333334
+        },
+        "last0": {
+          "solved": 12,
+          "n": 48,
+          "rate": 0.25
+        },
+        "last1": {
+          "solved": 9,
+          "n": 48,
+          "rate": 0.1875
+        },
+        "clean": {
+          "solved": 4,
+          "n": 48,
+          "rate": 0.08333333333333333
+        }
+      }
+    },
+    "family": {
+      "apply": {
+        "S00": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S01": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "S10": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S11": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "root0": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "root1": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "branch0": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "branch1": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "last0": {
+          "solved": 4,
+          "n": 18,
+          "rate": 0.2222222222222222
+        },
+        "last1": {
+          "solved": 5,
+          "n": 18,
+          "rate": 0.2777777777777778
+        },
+        "clean": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        }
+      },
+      "compose": {
+        "S00": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S01": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S10": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S11": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "root0": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "root1": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "branch0": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "branch1": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "last0": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "last1": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "clean": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        }
+      },
+      "pair": {
+        "S00": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S01": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S10": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S11": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "root0": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "root1": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "branch0": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "branch1": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "last0": {
+          "solved": 8,
+          "n": 18,
+          "rate": 0.4444444444444444
+        },
+        "last1": {
+          "solved": 7,
+          "n": 18,
+          "rate": 0.3888888888888889
+        },
+        "clean": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        }
+      },
+      "project": {
+        "S00": {
+          "solved": 7,
+          "n": 18,
+          "rate": 0.3888888888888889
+        },
+        "S01": {
+          "solved": 5,
+          "n": 18,
+          "rate": 0.2777777777777778
+        },
+        "S10": {
+          "solved": 7,
+          "n": 18,
+          "rate": 0.3888888888888889
+        },
+        "S11": {
+          "solved": 5,
+          "n": 18,
+          "rate": 0.2777777777777778
+        },
+        "root0": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "root1": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "branch0": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "branch1": {
+          "solved": 4,
+          "n": 18,
+          "rate": 0.2222222222222222
+        },
+        "last0": {
+          "solved": 9,
+          "n": 18,
+          "rate": 0.5
+        },
+        "last1": {
+          "solved": 8,
+          "n": 18,
+          "rate": 0.4444444444444444
+        },
+        "clean": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        }
+      },
+      "swap_and": {
+        "S00": {
+          "solved": 3,
+          "n": 18,
+          "rate": 0.16666666666666666
+        },
+        "S01": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "S10": {
+          "solved": 3,
+          "n": 18,
+          "rate": 0.16666666666666666
+        },
+        "S11": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "root0": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "root1": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "branch0": {
+          "solved": 3,
+          "n": 18,
+          "rate": 0.16666666666666666
+        },
+        "branch1": {
+          "solved": 4,
+          "n": 18,
+          "rate": 0.2222222222222222
+        },
+        "last0": {
+          "solved": 3,
+          "n": 18,
+          "rate": 0.16666666666666666
+        },
+        "last1": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "clean": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        }
+      },
+      "swap_or": {
+        "S00": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "S01": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "S10": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "S11": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "root0": {
+          "solved": 6,
+          "n": 18,
+          "rate": 0.3333333333333333
+        },
+        "root1": {
+          "solved": 3,
+          "n": 18,
+          "rate": 0.16666666666666666
+        },
+        "branch0": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "branch1": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "last0": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "last1": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "clean": {
+          "solved": 6,
+          "n": 18,
+          "rate": 0.3333333333333333
+        }
+      },
+      "symmetry": {
+        "S00": {
+          "solved": 3,
+          "n": 18,
+          "rate": 0.16666666666666666
+        },
+        "S01": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "S10": {
+          "solved": 3,
+          "n": 18,
+          "rate": 0.16666666666666666
+        },
+        "S11": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "root0": {
+          "solved": 5,
+          "n": 18,
+          "rate": 0.2777777777777778
+        },
+        "root1": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "branch0": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "branch1": {
+          "solved": 1,
+          "n": 18,
+          "rate": 0.05555555555555555
+        },
+        "last0": {
+          "solved": 6,
+          "n": 18,
+          "rate": 0.3333333333333333
+        },
+        "last1": {
+          "solved": 6,
+          "n": 18,
+          "rate": 0.3333333333333333
+        },
+        "clean": {
+          "solved": 6,
+          "n": 18,
+          "rate": 0.3333333333333333
+        }
+      },
+      "transitivity": {
+        "S00": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S01": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "S10": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "S11": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "root0": {
+          "solved": 3,
+          "n": 18,
+          "rate": 0.16666666666666666
+        },
+        "root1": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        },
+        "branch0": {
+          "solved": 2,
+          "n": 18,
+          "rate": 0.1111111111111111
+        },
+        "branch1": {
+          "solved": 5,
+          "n": 18,
+          "rate": 0.2777777777777778
+        },
+        "last0": {
+          "solved": 5,
+          "n": 18,
+          "rate": 0.2777777777777778
+        },
+        "last1": {
+          "solved": 3,
+          "n": 18,
+          "rate": 0.16666666666666666
+        },
+        "clean": {
+          "solved": 0,
+          "n": 18,
+          "rate": 0
+        }
+      }
+    }
+  },
+  "changes": 0,
+  "letter_counts": {
+    "0": {
+      "A": 144
+    },
+    "1": {
+      "A": 144
+    }
+  },
+  "action_counts": {
+    "0": {
+      "root": 48,
+      "branch": 48,
+      "last": 48
+    },
+    "1": {
+      "root": 48,
+      "branch": 48,
+      "last": 48
+    }
+  },
+  "decisions_by_kind": {
+    "dead_end": {
+      "changes": 0,
+      "choices": {
+        "0": {
+          "root": 24,
+          "branch": 24,
+          "last": 24
+        },
+        "1": {
+          "root": 24,
+          "branch": 24,
+          "last": 24
+        }
+      }
+    },
+    "reachable": {
+      "changes": 0,
+      "choices": {
+        "0": {
+          "root": 24,
+          "branch": 24,
+          "last": 24
+        },
+        "1": {
+          "root": 24,
+          "branch": 24,
+          "last": 24
+        }
+      }
+    }
+  },
+  "matched_prompt_pairs": 576,
+  "unequal_input_token_pairs": 0,
+  "duplicate_check": {
+    "repeat_prompt_seed_groups": 192,
+    "groups_with_different_raw_text": 133,
+    "execution_groups_with_different_acceptance": 16
+  },
+  "episodes_with_greedy_action_varying_across_seeds": {
+    "0": 0,
+    "1": 0
+  },
+  "presentation": {
+    "move_rows": {
+      "n": 48,
+      "max_abs_input_token_difference": 0,
+      "action_change": 0,
+      "letter_change": 0,
+      "position_change": 48,
+      "solved_before": 6,
+      "solved_after": 6
+    },
+    "rename_letters": {
+      "n": 48,
+      "max_abs_input_token_difference": 0,
+      "action_change": 48,
+      "letter_change": 0,
+      "position_change": 48,
+      "solved_before": 6,
+      "solved_after": 9
+    }
+  }
+}

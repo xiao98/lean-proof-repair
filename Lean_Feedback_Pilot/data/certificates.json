@@ -1,0 +1,432 @@
+[
+  {
+    "name": "witness_T01",
+    "axioms": []
+  },
+  {
+    "name": "witness_T02",
+    "axioms": []
+  },
+  {
+    "name": "witness_T03",
+    "axioms": []
+  },
+  {
+    "name": "witness_T04",
+    "axioms": []
+  },
+  {
+    "name": "witness_T05",
+    "axioms": []
+  },
+  {
+    "name": "witness_T06",
+    "axioms": []
+  },
+  {
+    "name": "witness_T07",
+    "axioms": []
+  },
+  {
+    "name": "witness_T08",
+    "axioms": []
+  },
+  {
+    "name": "witness_T09",
+    "axioms": []
+  },
+  {
+    "name": "witness_T10",
+    "axioms": []
+  },
+  {
+    "name": "witness_T11",
+    "axioms": []
+  },
+  {
+    "name": "witness_T12",
+    "axioms": []
+  },
+  {
+    "name": "witness_T13",
+    "axioms": []
+  },
+  {
+    "name": "witness_T14",
+    "axioms": []
+  },
+  {
+    "name": "witness_T15",
+    "axioms": []
+  },
+  {
+    "name": "witness_T16",
+    "axioms": []
+  },
+  {
+    "name": "witness_T17",
+    "axioms": []
+  },
+  {
+    "name": "witness_T18",
+    "axioms": []
+  },
+  {
+    "name": "witness_T19",
+    "axioms": []
+  },
+  {
+    "name": "witness_T20",
+    "axioms": []
+  },
+  {
+    "name": "witness_T21",
+    "axioms": []
+  },
+  {
+    "name": "witness_T22",
+    "axioms": []
+  },
+  {
+    "name": "witness_T23",
+    "axioms": []
+  },
+  {
+    "name": "witness_T24",
+    "axioms": []
+  },
+  {
+    "name": "countermodel_T01",
+    "axioms": []
+  },
+  {
+    "name": "countermodel_T02",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T03",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T04",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T05",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T06",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T07",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T08",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T09",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T10",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T11",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T12",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T13",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T14",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T15",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T16",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T17",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T18",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T19",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T20",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T21",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T22",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T23",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "countermodel_T24",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "textbook_E01",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E02",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E03",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E04",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E05",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E06",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E07",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E08",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E09",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E10",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E11",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E12",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E13",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E14",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E15",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E16",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E17",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E18",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E19",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E20",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E21",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E22",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E23",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "textbook_E24",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]

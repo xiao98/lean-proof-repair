@@ -1,0 +1,13 @@
+﻿theorem,kind,replicate,family,route0,S00,greedy00,S01,greedy01,route1,S10,greedy10,S11,greedy11
+E01,observed,20261129,constructive,last,0,0,0,0,root,0,0,0,0
+E02,observed,20261129,constructive,root,0,0,0,0,root,0,0,0,0
+E03,observed,20261129,constructive,root,0,0,0,0,root,0,0,0,0
+E05,observed,20261129,constructive,root,0,0,0,0,root,0,0,0,0
+E06,observed,20261129,constructive,root,0,0,0,0,root,0,0,0,0
+E08,observed,20261129,constructive,last,0,0,0,0,last,0,0,0,0
+E12,observed,20261129,constructive,branch,0,0,0,0,branch,0,0,0,0
+E14,observed,20261129,constructive,last,0,0,0,0,last,0,0,0,0
+E16,observed,20261129,constructive,last,0,0,0,0,root,0,0,0,0
+E17,observed,20261129,constructive,root,0,0,0,0,last,0,0,0,0
+E20,observed,20261129,classical,last,0,0,0,0,root,0,0,0,0
+E21,observed,20261129,classical,branch,0,0,0,0,branch,0,0,0,0

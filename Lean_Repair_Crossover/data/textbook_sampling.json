@@ -1,0 +1,387 @@
+{
+  "source": "Kimina-Prover-Distill-1.7B Q4_K_M discovery in the prior pilot",
+  "sampling_rule": "All 24 exercises, two discovery seeds, first eligible seed for each exercise, cap 12 in textbook order. Eligibility requires 3 distinct replayable states and a rejected tactic. No selection by downstream 4B outcome.",
+  "manifest": {
+    "model_sha256": "4f0b629850d8168e6c3c1ce2cb604a515db4bc5d35d8399c06f91797825b0802",
+    "discovery_seeds": [
+      20261001,
+      20261002
+    ],
+    "max_steps": 6,
+    "max_step_tokens": 32,
+    "all_theorems": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E22",
+      "E23",
+      "E24"
+    ],
+    "panel_size_cap": 12,
+    "source_sha256": "84d1450b8702235cdffdc6e13e83530dc48a123cf40684b213c396d878f02c0c",
+    "textbook_sha256": "9614bcb046f889450e8b2793f70582593cc0b9e72bfbe44846dbda195402bda8"
+  },
+  "raw_discovery_sha256": "4a879f23b35057436c59ccbdb214c340c3fbd942527f9b14aaff80d44c11d9a0",
+  "outcomes": {
+    "format_failure": 20,
+    "eligible_failure": 15,
+    "shallow_or_repeated_failure": 12,
+    "solved": 1
+  },
+  "attempts": [
+    {
+      "id": "E01/20261001",
+      "theorem": "E01",
+      "seed": 20261001,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E01/20261002",
+      "theorem": "E01",
+      "seed": 20261002,
+      "outcome": "eligible_failure",
+      "selected": false
+    },
+    {
+      "id": "E02/20261001",
+      "theorem": "E02",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E02/20261002",
+      "theorem": "E02",
+      "seed": 20261002,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E03/20261001",
+      "theorem": "E03",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E03/20261002",
+      "theorem": "E03",
+      "seed": 20261002,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E04/20261001",
+      "theorem": "E04",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E04/20261002",
+      "theorem": "E04",
+      "seed": 20261002,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E05/20261001",
+      "theorem": "E05",
+      "seed": 20261001,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E05/20261002",
+      "theorem": "E05",
+      "seed": 20261002,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E06/20261001",
+      "theorem": "E06",
+      "seed": 20261001,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E06/20261002",
+      "theorem": "E06",
+      "seed": 20261002,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E07/20261001",
+      "theorem": "E07",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E07/20261002",
+      "theorem": "E07",
+      "seed": 20261002,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E08/20261001",
+      "theorem": "E08",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E08/20261002",
+      "theorem": "E08",
+      "seed": 20261002,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E09/20261001",
+      "theorem": "E09",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E09/20261002",
+      "theorem": "E09",
+      "seed": 20261002,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E10/20261001",
+      "theorem": "E10",
+      "seed": 20261001,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E10/20261002",
+      "theorem": "E10",
+      "seed": 20261002,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E11/20261001",
+      "theorem": "E11",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E11/20261002",
+      "theorem": "E11",
+      "seed": 20261002,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E12/20261001",
+      "theorem": "E12",
+      "seed": 20261001,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E12/20261002",
+      "theorem": "E12",
+      "seed": 20261002,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E13/20261001",
+      "theorem": "E13",
+      "seed": 20261001,
+      "outcome": "solved",
+      "selected": false
+    },
+    {
+      "id": "E13/20261002",
+      "theorem": "E13",
+      "seed": 20261002,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E14/20261001",
+      "theorem": "E14",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E14/20261002",
+      "theorem": "E14",
+      "seed": 20261002,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E15/20261001",
+      "theorem": "E15",
+      "seed": 20261001,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E15/20261002",
+      "theorem": "E15",
+      "seed": 20261002,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E16/20261001",
+      "theorem": "E16",
+      "seed": 20261001,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E16/20261002",
+      "theorem": "E16",
+      "seed": 20261002,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E17/20261001",
+      "theorem": "E17",
+      "seed": 20261001,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E17/20261002",
+      "theorem": "E17",
+      "seed": 20261002,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E18/20261001",
+      "theorem": "E18",
+      "seed": 20261001,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E18/20261002",
+      "theorem": "E18",
+      "seed": 20261002,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E19/20261001",
+      "theorem": "E19",
+      "seed": 20261001,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E19/20261002",
+      "theorem": "E19",
+      "seed": 20261002,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E20/20261001",
+      "theorem": "E20",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E20/20261002",
+      "theorem": "E20",
+      "seed": 20261002,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E21/20261001",
+      "theorem": "E21",
+      "seed": 20261001,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    },
+    {
+      "id": "E21/20261002",
+      "theorem": "E21",
+      "seed": 20261002,
+      "outcome": "eligible_failure",
+      "selected": true
+    },
+    {
+      "id": "E22/20261001",
+      "theorem": "E22",
+      "seed": 20261001,
+      "outcome": "eligible_failure",
+      "selected": false
+    },
+    {
+      "id": "E22/20261002",
+      "theorem": "E22",
+      "seed": 20261002,
+      "outcome": "eligible_failure",
+      "selected": false
+    },
+    {
+      "id": "E23/20261001",
+      "theorem": "E23",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E23/20261002",
+      "theorem": "E23",
+      "seed": 20261002,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E24/20261001",
+      "theorem": "E24",
+      "seed": 20261001,
+      "outcome": "format_failure",
+      "selected": false
+    },
+    {
+      "id": "E24/20261002",
+      "theorem": "E24",
+      "seed": 20261002,
+      "outcome": "shallow_or_repeated_failure",
+      "selected": false
+    }
+  ]
+}

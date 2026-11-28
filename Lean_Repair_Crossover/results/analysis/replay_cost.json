@@ -1,0 +1,1127 @@
+{
+  "holdout": {
+    "units": 48,
+    "full_bank": {
+      "distinct_continuations": 192,
+      "emitted_tokens": 14736,
+      "full_input_tokens": 31232
+    },
+    "selected_bank": {
+      "distinct_continuations": 108,
+      "emitted_tokens": 7382,
+      "full_input_tokens": 17624
+    },
+    "with_dead_end_certificates": {
+      "distinct_continuations": 64,
+      "emitted_tokens": 4763,
+      "full_input_tokens": 10416
+    },
+    "contrasts": {
+      "selector": {
+        "nonzero_coefficients": 14,
+        "minimal_black_box_budget": {
+          "distinct_continuations": 14,
+          "emitted_tokens": 1482,
+          "full_input_tokens": 2368
+        },
+        "certified_budget": {
+          "distinct_continuations": 8,
+          "emitted_tokens": 1149,
+          "full_input_tokens": 1356
+        },
+        "exact_success_count_difference": 2,
+        "bounds_in_count_units": [
+          {
+            "measured": 0,
+            "low": -2,
+            "high": 8
+          },
+          {
+            "measured": 1,
+            "low": -2,
+            "high": 6
+          },
+          {
+            "measured": 2,
+            "low": -2,
+            "high": 4
+          },
+          {
+            "measured": 3,
+            "low": -1,
+            "high": 4
+          },
+          {
+            "measured": 4,
+            "low": 0,
+            "high": 4
+          },
+          {
+            "measured": 5,
+            "low": 0,
+            "high": 3
+          },
+          {
+            "measured": 6,
+            "low": 1,
+            "high": 3
+          },
+          {
+            "measured": 7,
+            "low": 2,
+            "high": 3
+          },
+          {
+            "measured": 8,
+            "low": 2,
+            "high": 2
+          }
+        ]
+      },
+      "executor": {
+        "nonzero_coefficients": 96,
+        "minimal_black_box_budget": {
+          "distinct_continuations": 96,
+          "emitted_tokens": 5672,
+          "full_input_tokens": 15632
+        },
+        "certified_budget": {
+          "distinct_continuations": 52,
+          "emitted_tokens": 3053,
+          "full_input_tokens": 8424
+        },
+        "exact_success_count_difference": 2,
+        "bounds_in_count_units": [
+          {
+            "measured": 0,
+            "low": -26,
+            "high": 26
+          },
+          {
+            "measured": 1,
+            "low": -25,
+            "high": 26
+          },
+          {
+            "measured": 2,
+            "low": -24,
+            "high": 26
+          },
+          {
+            "measured": 3,
+            "low": -24,
+            "high": 25
+          },
+          {
+            "measured": 4,
+            "low": -23,
+            "high": 25
+          },
+          {
+            "measured": 5,
+            "low": -23,
+            "high": 24
+          },
+          {
+            "measured": 6,
+            "low": -23,
+            "high": 23
+          },
+          {
+            "measured": 7,
+            "low": -22,
+            "high": 23
+          },
+          {
+            "measured": 8,
+            "low": -21,
+            "high": 23
+          },
+          {
+            "measured": 9,
+            "low": -21,
+            "high": 22
+          },
+          {
+            "measured": 10,
+            "low": -21,
+            "high": 21
+          },
+          {
+            "measured": 11,
+            "low": -21,
+            "high": 20
+          },
+          {
+            "measured": 12,
+            "low": -20,
+            "high": 20
+          },
+          {
+            "measured": 13,
+            "low": -20,
+            "high": 19
+          },
+          {
+            "measured": 14,
+            "low": -20,
+            "high": 18
+          },
+          {
+            "measured": 15,
+            "low": -19,
+            "high": 18
+          },
+          {
+            "measured": 16,
+            "low": -18,
+            "high": 18
+          },
+          {
+            "measured": 17,
+            "low": -18,
+            "high": 17
+          },
+          {
+            "measured": 18,
+            "low": -18,
+            "high": 16
+          },
+          {
+            "measured": 19,
+            "low": -17,
+            "high": 16
+          },
+          {
+            "measured": 20,
+            "low": -16,
+            "high": 16
+          },
+          {
+            "measured": 21,
+            "low": -16,
+            "high": 15
+          },
+          {
+            "measured": 22,
+            "low": -16,
+            "high": 14
+          },
+          {
+            "measured": 23,
+            "low": -15,
+            "high": 14
+          },
+          {
+            "measured": 24,
+            "low": -15,
+            "high": 13
+          },
+          {
+            "measured": 25,
+            "low": -14,
+            "high": 13
+          },
+          {
+            "measured": 26,
+            "low": -14,
+            "high": 12
+          },
+          {
+            "measured": 27,
+            "low": -14,
+            "high": 11
+          },
+          {
+            "measured": 28,
+            "low": -14,
+            "high": 10
+          },
+          {
+            "measured": 29,
+            "low": -13,
+            "high": 10
+          },
+          {
+            "measured": 30,
+            "low": -12,
+            "high": 10
+          },
+          {
+            "measured": 31,
+            "low": -11,
+            "high": 10
+          },
+          {
+            "measured": 32,
+            "low": -10,
+            "high": 10
+          },
+          {
+            "measured": 33,
+            "low": -9,
+            "high": 10
+          },
+          {
+            "measured": 34,
+            "low": -9,
+            "high": 9
+          },
+          {
+            "measured": 35,
+            "low": -8,
+            "high": 9
+          },
+          {
+            "measured": 36,
+            "low": -7,
+            "high": 9
+          },
+          {
+            "measured": 37,
+            "low": -6,
+            "high": 9
+          },
+          {
+            "measured": 38,
+            "low": -6,
+            "high": 8
+          },
+          {
+            "measured": 39,
+            "low": -5,
+            "high": 8
+          },
+          {
+            "measured": 40,
+            "low": -4,
+            "high": 8
+          },
+          {
+            "measured": 41,
+            "low": -4,
+            "high": 7
+          },
+          {
+            "measured": 42,
+            "low": -4,
+            "high": 6
+          },
+          {
+            "measured": 43,
+            "low": -3,
+            "high": 6
+          },
+          {
+            "measured": 44,
+            "low": -2,
+            "high": 6
+          },
+          {
+            "measured": 45,
+            "low": -2,
+            "high": 5
+          },
+          {
+            "measured": 46,
+            "low": -2,
+            "high": 4
+          },
+          {
+            "measured": 47,
+            "low": -1,
+            "high": 4
+          },
+          {
+            "measured": 48,
+            "low": 0,
+            "high": 4
+          },
+          {
+            "measured": 49,
+            "low": 0,
+            "high": 3
+          },
+          {
+            "measured": 50,
+            "low": 1,
+            "high": 3
+          },
+          {
+            "measured": 51,
+            "low": 1,
+            "high": 2
+          },
+          {
+            "measured": 52,
+            "low": 2,
+            "high": 2
+          }
+        ]
+      },
+      "total": {
+        "nonzero_coefficients": 94,
+        "minimal_black_box_budget": {
+          "distinct_continuations": 94,
+          "emitted_tokens": 5881,
+          "full_input_tokens": 15256
+        },
+        "certified_budget": {
+          "distinct_continuations": 56,
+          "emitted_tokens": 3593,
+          "full_input_tokens": 9060
+        },
+        "exact_success_count_difference": 6,
+        "bounds_in_count_units": [
+          {
+            "measured": 0,
+            "low": -26,
+            "high": 32
+          },
+          {
+            "measured": 1,
+            "low": -26,
+            "high": 30
+          },
+          {
+            "measured": 2,
+            "low": -26,
+            "high": 28
+          },
+          {
+            "measured": 3,
+            "low": -25,
+            "high": 28
+          },
+          {
+            "measured": 4,
+            "low": -24,
+            "high": 28
+          },
+          {
+            "measured": 5,
+            "low": -24,
+            "high": 27
+          },
+          {
+            "measured": 6,
+            "low": -23,
+            "high": 27
+          },
+          {
+            "measured": 7,
+            "low": -22,
+            "high": 27
+          },
+          {
+            "measured": 8,
+            "low": -22,
+            "high": 26
+          },
+          {
+            "measured": 9,
+            "low": -22,
+            "high": 25
+          },
+          {
+            "measured": 10,
+            "low": -21,
+            "high": 25
+          },
+          {
+            "measured": 11,
+            "low": -20,
+            "high": 25
+          },
+          {
+            "measured": 12,
+            "low": -20,
+            "high": 24
+          },
+          {
+            "measured": 13,
+            "low": -20,
+            "high": 23
+          },
+          {
+            "measured": 14,
+            "low": -19,
+            "high": 23
+          },
+          {
+            "measured": 15,
+            "low": -18,
+            "high": 23
+          },
+          {
+            "measured": 16,
+            "low": -18,
+            "high": 22
+          },
+          {
+            "measured": 17,
+            "low": -17,
+            "high": 22
+          },
+          {
+            "measured": 18,
+            "low": -16,
+            "high": 22
+          },
+          {
+            "measured": 19,
+            "low": -16,
+            "high": 21
+          },
+          {
+            "measured": 20,
+            "low": -16,
+            "high": 20
+          },
+          {
+            "measured": 21,
+            "low": -15,
+            "high": 20
+          },
+          {
+            "measured": 22,
+            "low": -14,
+            "high": 20
+          },
+          {
+            "measured": 23,
+            "low": -13,
+            "high": 20
+          },
+          {
+            "measured": 24,
+            "low": -13,
+            "high": 19
+          },
+          {
+            "measured": 25,
+            "low": -13,
+            "high": 18
+          },
+          {
+            "measured": 26,
+            "low": -12,
+            "high": 18
+          },
+          {
+            "measured": 27,
+            "low": -12,
+            "high": 17
+          },
+          {
+            "measured": 28,
+            "low": -11,
+            "high": 17
+          },
+          {
+            "measured": 29,
+            "low": -11,
+            "high": 16
+          },
+          {
+            "measured": 30,
+            "low": -10,
+            "high": 16
+          },
+          {
+            "measured": 31,
+            "low": -10,
+            "high": 15
+          },
+          {
+            "measured": 32,
+            "low": -10,
+            "high": 14
+          },
+          {
+            "measured": 33,
+            "low": -9,
+            "high": 14
+          },
+          {
+            "measured": 34,
+            "low": -8,
+            "high": 14
+          },
+          {
+            "measured": 35,
+            "low": -7,
+            "high": 14
+          },
+          {
+            "measured": 36,
+            "low": -6,
+            "high": 14
+          },
+          {
+            "measured": 37,
+            "low": -5,
+            "high": 14
+          },
+          {
+            "measured": 38,
+            "low": -5,
+            "high": 13
+          },
+          {
+            "measured": 39,
+            "low": -4,
+            "high": 13
+          },
+          {
+            "measured": 40,
+            "low": -3,
+            "high": 13
+          },
+          {
+            "measured": 41,
+            "low": -2,
+            "high": 13
+          },
+          {
+            "measured": 42,
+            "low": -2,
+            "high": 12
+          },
+          {
+            "measured": 43,
+            "low": -1,
+            "high": 12
+          },
+          {
+            "measured": 44,
+            "low": 0,
+            "high": 12
+          },
+          {
+            "measured": 45,
+            "low": 0,
+            "high": 11
+          },
+          {
+            "measured": 46,
+            "low": 0,
+            "high": 10
+          },
+          {
+            "measured": 47,
+            "low": 1,
+            "high": 10
+          },
+          {
+            "measured": 48,
+            "low": 2,
+            "high": 10
+          },
+          {
+            "measured": 49,
+            "low": 2,
+            "high": 9
+          },
+          {
+            "measured": 50,
+            "low": 2,
+            "high": 8
+          },
+          {
+            "measured": 51,
+            "low": 3,
+            "high": 8
+          },
+          {
+            "measured": 52,
+            "low": 4,
+            "high": 8
+          },
+          {
+            "measured": 53,
+            "low": 4,
+            "high": 7
+          },
+          {
+            "measured": 54,
+            "low": 5,
+            "high": 7
+          },
+          {
+            "measured": 55,
+            "low": 5,
+            "high": 6
+          },
+          {
+            "measured": 56,
+            "low": 6,
+            "high": 6
+          }
+        ]
+      },
+      "interaction": {
+        "nonzero_coefficients": 28,
+        "minimal_black_box_budget": {
+          "distinct_continuations": 28,
+          "emitted_tokens": 2675,
+          "full_input_tokens": 4736
+        },
+        "certified_budget": {
+          "distinct_continuations": 16,
+          "emitted_tokens": 2011,
+          "full_input_tokens": 2712
+        },
+        "exact_success_count_difference": 2,
+        "bounds_in_count_units": [
+          {
+            "measured": 0,
+            "low": -10,
+            "high": 10
+          },
+          {
+            "measured": 1,
+            "low": -10,
+            "high": 8
+          },
+          {
+            "measured": 2,
+            "low": -10,
+            "high": 6
+          },
+          {
+            "measured": 3,
+            "low": -8,
+            "high": 6
+          },
+          {
+            "measured": 4,
+            "low": -6,
+            "high": 6
+          },
+          {
+            "measured": 5,
+            "low": -5,
+            "high": 6
+          },
+          {
+            "measured": 6,
+            "low": -4,
+            "high": 6
+          },
+          {
+            "measured": 7,
+            "low": -3,
+            "high": 6
+          },
+          {
+            "measured": 8,
+            "low": -2,
+            "high": 6
+          },
+          {
+            "measured": 9,
+            "low": -1,
+            "high": 6
+          },
+          {
+            "measured": 10,
+            "low": 0,
+            "high": 6
+          },
+          {
+            "measured": 11,
+            "low": 0,
+            "high": 5
+          },
+          {
+            "measured": 12,
+            "low": 0,
+            "high": 4
+          },
+          {
+            "measured": 13,
+            "low": 1,
+            "high": 4
+          },
+          {
+            "measured": 14,
+            "low": 1,
+            "high": 3
+          },
+          {
+            "measured": 15,
+            "low": 1,
+            "high": 2
+          },
+          {
+            "measured": 16,
+            "low": 2,
+            "high": 2
+          }
+        ]
+      }
+    }
+  },
+  "textbook": {
+    "units": 12,
+    "full_bank": {
+      "distinct_continuations": 72,
+      "emitted_tokens": 7656,
+      "full_input_tokens": 11090
+    },
+    "selected_bank": {
+      "distinct_continuations": 24,
+      "emitted_tokens": 2101,
+      "full_input_tokens": 3174
+    },
+    "with_dead_end_certificates": {
+      "distinct_continuations": 24,
+      "emitted_tokens": 2101,
+      "full_input_tokens": 3174
+    },
+    "contrasts": {
+      "selector": {
+        "nonzero_coefficients": 0,
+        "minimal_black_box_budget": {
+          "distinct_continuations": 0,
+          "emitted_tokens": 0,
+          "full_input_tokens": 0
+        },
+        "certified_budget": {
+          "distinct_continuations": 0,
+          "emitted_tokens": 0,
+          "full_input_tokens": 0
+        },
+        "exact_success_count_difference": 0,
+        "bounds_in_count_units": [
+          {
+            "measured": 0,
+            "low": 0,
+            "high": 0
+          }
+        ]
+      },
+      "executor": {
+        "nonzero_coefficients": 24,
+        "minimal_black_box_budget": {
+          "distinct_continuations": 24,
+          "emitted_tokens": 2101,
+          "full_input_tokens": 3174
+        },
+        "certified_budget": {
+          "distinct_continuations": 24,
+          "emitted_tokens": 2101,
+          "full_input_tokens": 3174
+        },
+        "exact_success_count_difference": 1,
+        "bounds_in_count_units": [
+          {
+            "measured": 0,
+            "low": -12,
+            "high": 12
+          },
+          {
+            "measured": 1,
+            "low": -12,
+            "high": 11
+          },
+          {
+            "measured": 2,
+            "low": -11,
+            "high": 11
+          },
+          {
+            "measured": 3,
+            "low": -10,
+            "high": 11
+          },
+          {
+            "measured": 4,
+            "low": -9,
+            "high": 11
+          },
+          {
+            "measured": 5,
+            "low": -9,
+            "high": 10
+          },
+          {
+            "measured": 6,
+            "low": -8,
+            "high": 10
+          },
+          {
+            "measured": 7,
+            "low": -8,
+            "high": 9
+          },
+          {
+            "measured": 8,
+            "low": -8,
+            "high": 8
+          },
+          {
+            "measured": 9,
+            "low": -7,
+            "high": 8
+          },
+          {
+            "measured": 10,
+            "low": -7,
+            "high": 7
+          },
+          {
+            "measured": 11,
+            "low": -7,
+            "high": 6
+          },
+          {
+            "measured": 12,
+            "low": -7,
+            "high": 5
+          },
+          {
+            "measured": 13,
+            "low": -6,
+            "high": 5
+          },
+          {
+            "measured": 14,
+            "low": -6,
+            "high": 4
+          },
+          {
+            "measured": 15,
+            "low": -5,
+            "high": 4
+          },
+          {
+            "measured": 16,
+            "low": -4,
+            "high": 4
+          },
+          {
+            "measured": 17,
+            "low": -3,
+            "high": 4
+          },
+          {
+            "measured": 18,
+            "low": -3,
+            "high": 3
+          },
+          {
+            "measured": 19,
+            "low": -2,
+            "high": 3
+          },
+          {
+            "measured": 20,
+            "low": -1,
+            "high": 3
+          },
+          {
+            "measured": 21,
+            "low": 0,
+            "high": 3
+          },
+          {
+            "measured": 22,
+            "low": 1,
+            "high": 3
+          },
+          {
+            "measured": 23,
+            "low": 1,
+            "high": 2
+          },
+          {
+            "measured": 24,
+            "low": 1,
+            "high": 1
+          }
+        ]
+      },
+      "total": {
+        "nonzero_coefficients": 24,
+        "minimal_black_box_budget": {
+          "distinct_continuations": 24,
+          "emitted_tokens": 2101,
+          "full_input_tokens": 3174
+        },
+        "certified_budget": {
+          "distinct_continuations": 24,
+          "emitted_tokens": 2101,
+          "full_input_tokens": 3174
+        },
+        "exact_success_count_difference": 1,
+        "bounds_in_count_units": [
+          {
+            "measured": 0,
+            "low": -12,
+            "high": 12
+          },
+          {
+            "measured": 1,
+            "low": -12,
+            "high": 11
+          },
+          {
+            "measured": 2,
+            "low": -11,
+            "high": 11
+          },
+          {
+            "measured": 3,
+            "low": -10,
+            "high": 11
+          },
+          {
+            "measured": 4,
+            "low": -9,
+            "high": 11
+          },
+          {
+            "measured": 5,
+            "low": -9,
+            "high": 10
+          },
+          {
+            "measured": 6,
+            "low": -8,
+            "high": 10
+          },
+          {
+            "measured": 7,
+            "low": -8,
+            "high": 9
+          },
+          {
+            "measured": 8,
+            "low": -8,
+            "high": 8
+          },
+          {
+            "measured": 9,
+            "low": -7,
+            "high": 8
+          },
+          {
+            "measured": 10,
+            "low": -7,
+            "high": 7
+          },
+          {
+            "measured": 11,
+            "low": -7,
+            "high": 6
+          },
+          {
+            "measured": 12,
+            "low": -7,
+            "high": 5
+          },
+          {
+            "measured": 13,
+            "low": -6,
+            "high": 5
+          },
+          {
+            "measured": 14,
+            "low": -6,
+            "high": 4
+          },
+          {
+            "measured": 15,
+            "low": -5,
+            "high": 4
+          },
+          {
+            "measured": 16,
+            "low": -4,
+            "high": 4
+          },
+          {
+            "measured": 17,
+            "low": -3,
+            "high": 4
+          },
+          {
+            "measured": 18,
+            "low": -3,
+            "high": 3
+          },
+          {
+            "measured": 19,
+            "low": -2,
+            "high": 3
+          },
+          {
+            "measured": 20,
+            "low": -1,
+            "high": 3
+          },
+          {
+            "measured": 21,
+            "low": 0,
+            "high": 3
+          },
+          {
+            "measured": 22,
+            "low": 1,
+            "high": 3
+          },
+          {
+            "measured": 23,
+            "low": 1,
+            "high": 2
+          },
+          {
+            "measured": 24,
+            "low": 1,
+            "high": 1
+          }
+        ]
+      },
+      "interaction": {
+        "nonzero_coefficients": 0,
+        "minimal_black_box_budget": {
+          "distinct_continuations": 0,
+          "emitted_tokens": 0,
+          "full_input_tokens": 0
+        },
+        "certified_budget": {
+          "distinct_continuations": 0,
+          "emitted_tokens": 0,
+          "full_input_tokens": 0
+        },
+        "exact_success_count_difference": 0,
+        "bounds_in_count_units": [
+          {
+            "measured": 0,
+            "low": 0,
+            "high": 0
+          }
+        ]
+      }
+    }
+  },
+  "both_cohorts_cost_only": {
+    "full_bank": {
+      "distinct_continuations": 264,
+      "emitted_tokens": 22392,
+      "full_input_tokens": 42322
+    },
+    "selected_bank": {
+      "distinct_continuations": 132,
+      "emitted_tokens": 9483,
+      "full_input_tokens": 20798
+    },
+    "with_dead_end_certificates": {
+      "distinct_continuations": 88,
+      "emitted_tokens": 6864,
+      "full_input_tokens": 13590
+    }
+  }
+}

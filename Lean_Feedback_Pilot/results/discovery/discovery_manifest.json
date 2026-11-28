@@ -1,0 +1,38 @@
+{
+  "model_sha256": "4f0b629850d8168e6c3c1ce2cb604a515db4bc5d35d8399c06f91797825b0802",
+  "discovery_seeds": [
+    20261001,
+    20261002
+  ],
+  "max_steps": 6,
+  "max_step_tokens": 32,
+  "all_theorems": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24"
+  ],
+  "panel_size_cap": 12,
+  "source_sha256": "84d1450b8702235cdffdc6e13e83530dc48a123cf40684b213c396d878f02c0c",
+  "textbook_sha256": "9614bcb046f889450e8b2793f70582593cc0b9e72bfbe44846dbda195402bda8"
+}
