@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "lean_version": "4.19.0",
+  "families": [
+    {
+      "id": "equality_bridge",
+      "title": "Congruence and transitivity",
+      "variants": [
+        {
+          "id": "base",
+          "theorem": "theorem target (f : Nat → Nat) (m n k : Nat) (he : m = n) (bridge : f m = k ∧ k = f n) : f m = f n",
+          "binders": "(f : Nat → Nat) (m n k : Nat) (he : m = n) (bridge : f m = k ∧ k = f n)",
+          "target": "f m = f n",
+          "active_routes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "remove_A",
+          "theorem": "theorem target (f : Nat → Nat) (m n k : Nat) (bridge : f m = k ∧ k = f n) : f m = f n",
+          "binders": "(f : Nat → Nat) (m n k : Nat) (bridge : f m = k ∧ k = f n)",
+          "target": "f m = f n",
+          "active_routes": [
+            "B"
+          ]
+        },
+        {
+          "id": "remove_B",
+          "theorem": "theorem target (f : Nat → Nat) (m n k : Nat) (he : m = n) : f m = f n",
+          "binders": "(f : Nat → Nat) (m n k : Nat) (he : m = n)",
+          "target": "f m = f n",
+          "active_routes": [
+            "A"
+          ]
+        }
+      ],
+      "routes": {
+        "A": {
+          "scaffold": "apply congrArg f",
+          "completion": "exact he",
+          "expected_goals": [
+            "m = n"
+          ],
+          "advice": "Lift equality of the two inputs through the function."
+        },
+        "B": {
+          "scaffold": "refine Eq.trans (b := k) ?_ ?_",
+          "completion": "· exact bridge.1\n· exact bridge.2",
+          "expected_goals": [
+            "f m = k",
+            "k = f n"
+          ],
+          "advice": "Use the intermediate value to relate the two outputs."
+        }
+      },
+      "refutations": {
+        "A": {
+          "goal_index": 0,
+          "proof": "intro h\nexact Nat.noConfusion (h (fun _ => 0) 0 1 0 ⟨rfl, rfl⟩)"
+        },
+        "B": {
+          "goal_index": 0,
+          "proof": "intro h\nexact Nat.noConfusion (h id 0 0 1 rfl)"
+        }
+      },
+      "removed_binders": {
+        "A": "(he : m = n)",
+        "B": "(bridge : f m = k ∧ k = f n)"
+      }
+    },
+    {
+      "id": "list_or_positive",
+      "title": "Disjunction by length or order",
+      "variants": [
+        {
+          "id": "base",
+          "theorem": "theorem target (xs : List Nat) (k n : Nat) (empty : xs.length = 0) (bound : k.succ ≤ n) : xs = [] ∨ 0 < n",
+          "binders": "(xs : List Nat) (k n : Nat) (empty : xs.length = 0) (bound : k.succ ≤ n)",
+          "target": "xs = [] ∨ 0 < n",
+          "active_routes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "remove_A",
+          "theorem": "theorem target (xs : List Nat) (k n : Nat) (bound : k.succ ≤ n) : xs = [] ∨ 0 < n",
+          "binders": "(xs : List Nat) (k n : Nat) (bound : k.succ ≤ n)",
+          "target": "xs = [] ∨ 0 < n",
+          "active_routes": [
+            "B"
+          ]
+        },
+        {
+          "id": "remove_B",
+          "theorem": "theorem target (xs : List Nat) (k n : Nat) (empty : xs.length = 0) : xs = [] ∨ 0 < n",
+          "binders": "(xs : List Nat) (k n : Nat) (empty : xs.length = 0)",
+          "target": "xs = [] ∨ 0 < n",
+          "active_routes": [
+            "A"
+          ]
+        }
+      ],
+      "routes": {
+        "A": {
+          "scaffold": "left\napply List.eq_nil_of_length_eq_zero",
+          "completion": "exact empty",
+          "expected_goals": [
+            "xs.length = 0"
+          ],
+          "advice": "Use the relationship between a list’s length and emptiness."
+        },
+        "B": {
+          "scaffold": "right\nrefine Nat.lt_of_lt_of_le (Nat.zero_lt_succ k) ?_",
+          "completion": "exact bound",
+          "expected_goals": [
+            "k.succ ≤ n"
+          ],
+          "advice": "Combine positivity of a successor with the upper bound."
+        }
+      },
+      "refutations": {
+        "A": {
+          "goal_index": 0,
+          "proof": "intro h\nexact Nat.noConfusion (h [0] 0 1 (Nat.le_refl 1))"
+        },
+        "B": {
+          "goal_index": 0,
+          "proof": "intro h\nexact Nat.not_succ_le_zero 0 (h [] 0 0 rfl)"
+        }
+      },
+      "removed_binders": {
+        "A": "(empty : xs.length = 0)",
+        "B": "(bound : k.succ ≤ n)"
+      }
+    },
+    {
+      "id": "existential_strengthening",
+      "title": "Witness choice and existential transport",
+      "variants": [
+        {
+          "id": "base",
+          "theorem": "theorem target (P Q : Nat → Prop) (k : Nat) (hq : Q k) (seed : ∃ n, P n) (hp : P k) (strengthen : ∀ n, P n → Q n) : ∃ n, P n ∧ Q n",
+          "binders": "(P Q : Nat → Prop) (k : Nat) (hq : Q k) (seed : ∃ n, P n) (hp : P k) (strengthen : ∀ n, P n → Q n)",
+          "target": "∃ n, P n ∧ Q n",
+          "active_routes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "remove_A",
+          "theorem": "theorem target (P Q : Nat → Prop) (k : Nat) (hq : Q k) (seed : ∃ n, P n) (strengthen : ∀ n, P n → Q n) : ∃ n, P n ∧ Q n",
+          "binders": "(P Q : Nat → Prop) (k : Nat) (hq : Q k) (seed : ∃ n, P n) (strengthen : ∀ n, P n → Q n)",
+          "target": "∃ n, P n ∧ Q n",
+          "active_routes": [
+            "B"
+          ]
+        },
+        {
+          "id": "remove_B",
+          "theorem": "theorem target (P Q : Nat → Prop) (k : Nat) (hq : Q k) (seed : ∃ n, P n) (hp : P k) : ∃ n, P n ∧ Q n",
+          "binders": "(P Q : Nat → Prop) (k : Nat) (hq : Q k) (seed : ∃ n, P n) (hp : P k)",
+          "target": "∃ n, P n ∧ Q n",
+          "active_routes": [
+            "A"
+          ]
+        }
+      ],
+      "routes": {
+        "A": {
+          "scaffold": "refine ⟨k, ?_, hq⟩",
+          "completion": "exact hp",
+          "expected_goals": [
+            "P k"
+          ],
+          "advice": "Use the given witness and establish both predicates at that value."
+        },
+        "B": {
+          "scaffold": "refine Exists.imp ?_ seed",
+          "completion": "intro n hn\nexact ⟨hn, strengthen n hn⟩",
+          "expected_goals": [
+            "∀ (a : Nat), P a → P a ∧ Q a"
+          ],
+          "advice": "Preserve the witness from the existential and strengthen the property it satisfies."
+        }
+      },
+      "refutations": {
+        "A": {
+          "goal_index": 0,
+          "proof": "intro h\nexact Nat.noConfusion (h (fun n => n = 0) (fun _ => True) 1 trivial\n  ⟨0, rfl⟩ (fun _ _ => trivial))"
+        },
+        "B": {
+          "goal_index": 0,
+          "proof": "intro h\nhave bad := h (fun _ => True) (fun n => n = 0) 0 rfl ⟨0, trivial⟩ trivial 1 trivial\nexact Nat.noConfusion bad.2"
+        }
+      },
+      "removed_binders": {
+        "A": "(hp : P k)",
+        "B": "(strengthen : ∀ n, P n → Q n)"
+      }
+    }
+  ]
+}

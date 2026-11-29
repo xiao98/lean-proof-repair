@@ -1,0 +1,9 @@
+{
+  "theorem_ids": [
+    "equality_bridge",
+    "list_or_positive",
+    "existential_strengthening"
+  ],
+  "decoding_seeds": [42, 43, 44, 45, 46, 47, 48, 49],
+  "min_successes_per_route": 2
+}

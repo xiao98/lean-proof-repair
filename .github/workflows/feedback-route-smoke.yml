@@ -1,0 +1,46 @@
+name: Feedback route retention CPU smoke
+on:
+  push:
+    paths:
+      - 'feedback-route-retention/**'
+      - '.github/workflows/feedback-route-smoke.yml'
+  pull_request:
+    paths:
+      - 'feedback-route-retention/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: feedback-route-retention
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/feedback-route-retention
+          key: lean-linux-x64-4.19.0-v1
+      - name: Verify fixtures, feedback wiring and analysis
+        run: |
+          set -euo pipefail
+          LEAN_BIN="$(bash env/setup_lean.sh)"
+          export LEAN_BIN
+          python smoke.py
+      - name: Verify the training loop on a local random checkpoint
+        env:
+          HF_HUB_OFFLINE: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --quiet transformers==4.51.3
+          LEAN_BIN="$(bash env/setup_lean.sh)"
+          export LEAN_BIN
+          python -m unittest training.test_training -v
+          python env/tiny_hf_smoke.py
